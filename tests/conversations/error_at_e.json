@@ -1,0 +1,14 @@
+{
+ "name": "error_at_e",
+ "order": "b fix crash on empty cart",
+ "checks": {
+  "lint": 1,
+  "re": [
+   "^error ",
+   "\\bat:",
+   "\\be:"
+  ],
+  "max_lines": 2
+ },
+ "fake_outcome": "failed: could not fix. TypeError: items is undefined, at cart.ts:77"
+}

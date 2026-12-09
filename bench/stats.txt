@@ -1,0 +1,4 @@
+Transcript files scanned: 12165
+BREVE messages: 5 (orders 0, replies 5)
+ASK: 0% | error: 0% | PART: 0% (share of BREVE replies)
+Average reply length (chars): BREVE 3906 vs non-BREVE 657 (154150 non-BREVE text replies)

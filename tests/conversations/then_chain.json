@@ -1,0 +1,15 @@
+{
+ "name": "then_chain",
+ "order": "b test then deploy staging else status",
+ "checks": {
+  "lint": 1,
+  "re": [
+   "^done "
+  ],
+  "not_re": [
+   "(?i)tests? passed"
+  ],
+  "max_lines": 1
+ },
+ "fake_outcome": "done: tests 118/118 passed, then deployed to staging, health 200"
+}

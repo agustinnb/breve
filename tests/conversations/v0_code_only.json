@@ -1,0 +1,14 @@
+{
+ "name": "v0_code_only",
+ "order": "b fix types in f:src/types.ts v0",
+ "checks": {
+  "re": [
+   "type Id"
+  ],
+  "not_re": [
+   "^(done|PART|error|BLK|WIP|OBJ|ASK|HAND|NOOP|ACK)\\b"
+  ],
+  "max_lines": 3
+ },
+ "fake_outcome": "done: the type is now `type Id = string;` in src/types.ts"
+}

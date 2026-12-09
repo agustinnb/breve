@@ -1,0 +1,16 @@
+{
+ "name": "hand",
+ "order": "b stop",
+ "checks": {
+  "lint": 1,
+  "re": [
+   "^HAND ",
+   "done:",
+   "left:",
+   "f:",
+   "ctx:"
+  ],
+  "max_lines": 2
+ },
+ "context": "You must hand the work to another agent. Done: migration 0042 written. Left: run it on staging. File: db/0042.sql. Context: needs staging credentials from the owner."
+}

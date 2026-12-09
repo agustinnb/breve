@@ -1,39 +1,88 @@
 # BREVE
 
-A short, bilingual (English/Spanish) protocol for giving orders to AI coding agents and for agents talking to each other, built to spend fewer tokens without losing clarity. Made for Claude Code, and usable by any agent that reads the dictionary.
+A short, bilingual (English/Spanish) protocol for giving orders to AI agents and for agents talking to each other, built to spend fewer tokens without losing clarity. Made for Claude Code; usable by any agent that reads the dictionary. Current version: B3.
 
-Un protocolo corto y bilingüe (español/inglés) para darles órdenes a agentes de IA y para que los agentes hablen entre ellos, pensado para gastar menos tokens sin perder claridad. Hecho para Claude Code; sirve para cualquier agente que lea el diccionario.
-
-The whole dictionary is [`BREVE.md`](BREVE.md), about 1,000 tokens. / El diccionario completo está en [`BREVE.md`](BREVE.md).
+Un protocolo corto y bilingüe (español/inglés) para darles órdenes a agentes de IA y para que los agentes hablen entre ellos, pensado para gastar menos tokens sin perder claridad. Versión actual: B3.
 
 ## Example / Ejemplo
 
 ```
-you:   b fix login 500 #shop stg | ~db !test %npm test
-agent: OK fix login 500 | f: app/auth.ts:42 | ver: npm test 118/118 | cln: dev server off
+you:   b fix login 500 #shop staging | ~db !test %npm test
+agent: done fix login 500 | f: app/auth.ts:42 | ver: npm test 118/118
 ```
+
+## Files / Archivos
+
+| File | Purpose / Para qué |
+|---|---|
+| [`core.md`](core.md) | The subset agents always load: 1,000 tokens or fewer (993 measured; B2 was about 795; limit measured with `tools/count.sh`, Haiku tokenizer). / Lo que se carga siempre. |
+| [`BREVE.md`](BREVE.md) | Full bilingual reference, load on demand. / Referencia completa. |
+| [`pt/BREVE.md`](pt/BREVE.md) | Portuguese (pt-BR) reference. |
+| [`modules/`](modules) | Domain vocabulary (dev, data, ops, marketing, sales, support, finance, design, media, privacy-legal), 150 tokens or fewer each. |
+| [`examples.md`](examples.md) | Orders and replies per domain. / Ejemplos por rubro. |
+| [`adapters/`](adapters) | `AGENTS.md` (Codex), `.cursorrules` (Cursor), `GEMINI.md` (Gemini CLI). |
+| [`skill/b/SKILL.md`](skill/b/SKILL.md) | Claude Code skill `/b <order>`. |
+| [`GRAMMAR.md`](GRAMMAR.md), [`LEARN.md`](LEARN.md), [`FAQ.md`](FAQ.md), [`MIGRATION.md`](MIGRATION.md), [`DESIGN.md`](DESIGN.md), [`ROADMAP.md`](ROADMAP.md), [`TEAMS.md`](TEAMS.md) | Grammar, 10-minute tutorial, questions, B1→B3 mapping, decisions with bench numbers, roadmap, teams. |
+| [`editors/`](editors) | Minimal TextMate grammar and VS Code language for `*.breve` (not published). |
+| `tools/`, `bench/`, `tests/` | Token counter, linter, benchmark, behaviour tests. |
+| `CHANGELOG.md`, `USED-BY.md`, `CONTRIBUTING.md` | History, users, how to contribute. |
+
+## Benchmark, honestly / El benchmark, sin maquillar
+
+20 tasks, one run, Haiku tokenizer (`bench/RESULTS.md`). Orders are shorter: 274 tokens vs 479 in plain English (43% fewer). The total round trip is not yet proven cheaper than plain English (10,250 vs 9,267 tokens in that run, B2), and loading `core.md` costs tokens per session (cached after the first turn). Comprehension was 9/20 with a strict Haiku judge; B3 adds worked examples and clearer rules to improve it. Other models are untested. Details and caveats in [`DESIGN.md`](DESIGN.md). / Las órdenes son más cortas; el viaje completo todavía no se probó más barato que el inglés; la comprensión se está mejorando.
 
 ## Design choices / Decisiones de diseño
 
-- **Replies cost more than orders.** Output tokens are priced several times higher than input, so the biggest saving is in the agent's reply: `v0`–`v3` set how long a reply may be, and replies have a fixed one-line shape. / **Las respuestas cuestan más que las órdenes**: por eso los niveles `v0`–`v3` y el reporte de una línea.
-- **No invented codes.** Rare made-up strings often split into more tokens and get misread; redoing a task costs more than any saving. BREVE uses short words and symbols models already know, so it mostly reads correctly even without the dictionary. / **Sin códigos inventados**: se usan palabras y símbolos que los modelos ya conocen.
-- **English canonical words.** The same text in English usually uses fewer tokens than in Spanish; free text can be in any language. / **Palabras fijas en inglés**, texto libre en cualquier idioma.
-- **Internal only.** Anything published (posts, emails, web copy) stays natural language. / **Solo interno**: lo que se publica va en lenguaje natural.
+- **Replies cost more than orders.** Output tokens are priced higher than input, so `v0`-`v3` cap reply length and replies have a fixed one-line shape. / Las respuestas cuestan más que las órdenes.
+- **No invented codes.** Short words and symbols models already know; rare strings split into more tokens and get misread. / Sin códigos inventados.
+- **English canonical words, Spanish accepted as input.** / Palabras canónicas en inglés, español aceptado como entrada.
+- **Safety first.** BREVE changes only the form; risky actions always need the human owner's `go`. / BREVE solo cambia la forma.
+- **Internal only.** Anything published stays natural language. / Solo interno.
 
-## Install in Claude Code / Instalar en Claude Code
+## Install in Claude Code / Instalar
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/agustinnb/breve/main/BREVE.md -o ~/.claude/breve.md
+curl -fsSL https://raw.githubusercontent.com/agustinnb/breve/main/core.md -o ~/.claude/breve.md
 printf '\n@~/.claude/breve.md\n' >> ~/.claude/CLAUDE.md
 ```
 
-New sessions and subagents load it automatically. To use it in one project only, put the import line in that project's `CLAUDE.md`. Other agents: paste `BREVE.md` into the system prompt or rules file.
+New sessions and subagents load it automatically. For one project only, put the import line in that project's `CLAUDE.md`. / Para un solo proyecto, la línea de import va en su `CLAUDE.md`.
 
-Las sesiones y subagentes nuevos lo cargan solos. Para un solo proyecto, poné la línea de import en el `CLAUDE.md` del proyecto. Otros agentes: pegá `BREVE.md` en su prompt de sistema o archivo de reglas.
+Skill (`/b <order>`, loads the full reference on demand):
+
+```sh
+mkdir -p ~/.claude/skills/b
+curl -fsSL https://raw.githubusercontent.com/agustinnb/breve/main/skill/b/SKILL.md -o ~/.claude/skills/b/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/agustinnb/breve/main/BREVE.md -o ~/.claude/skills/b/BREVE.md
+```
+
+Other agents / Otros agentes: copy the file from [`adapters/`](adapters): `AGENTS.md` to the repo root for Codex, `.cursorrules` for Cursor, `GEMINI.md` for Gemini CLI. Any other agent: paste `core.md` into its system prompt or rules file.
+
+## When NOT to use BREVE / Cuándo NO usar BREVE
+
+- One-off chats: the savings do not repay the setup. / Charlas sueltas.
+- Delicate or emotional topics. / Temas delicados o emocionales.
+- Anything where tone matters. / Todo donde el tono importa.
+- People new to it: they will not read the replies easily. / Gente que recién lo conoce.
+- Anything published or sent outside: write natural language. / Todo lo que se publica o sale afuera.
+
+## Badge / Insignia
+
+Using BREVE? Add to your README / ¿Usás BREVE? Sumá a tu README:
+
+```md
+[![BREVE B3](https://img.shields.io/badge/protocol-BREVE%20B3-blue)](https://github.com/agustinnb/breve)
+```
+
+From a checkout: `./install.sh [--skill] [--module <name>]` installs core (and the skill or modules) into `~/.claude` idempotently; `tools/doctor.sh` checks the install. / Desde un checkout: `./install.sh`; `tools/doctor.sh` verifica la instalación.
+
+## Contributors / Colaboradores
+
+Everyone who opened an issue or a pull request: thank you. Add yourself in [`USED-BY.md`](USED-BY.md) or your PR. / Gracias a quienes abrieron issues o PR.
 
 ## Contributing / Contribuir
 
-Ideas, new verbs, measurements and translations are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). / Se aceptan ideas, verbos nuevos, mediciones y traducciones.
+See [CONTRIBUTING.md](CONTRIBUTING.md). / Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

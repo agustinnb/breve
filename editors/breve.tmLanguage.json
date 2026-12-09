@@ -1,0 +1,14 @@
+{
+  "scopeName": "source.breve",
+  "name": "BREVE",
+  "patterns": [
+    { "name": "comment.line.double-slash.breve", "match": "//.*$" },
+    { "name": "keyword.control.reply.breve", "match": "^(done|PART|error|BLK|WIP|OBJ|ASK|HAND|NOOP|ACK)\\b" },
+    { "name": "keyword.control.chain.breve", "match": "\\b(then|else)\\b" },
+    { "name": "keyword.other.verb.breve", "match": "\\b(fix|add|change|del|move|refactor|test|run|deploy|review|find|read|summarize|research|plan|cmt|pr|clean|undo|status|stop|pause|resume|go|no|exp|cmp|mon|sched|est|opt|doc|trans|pub|help|lock|unlock)\\b" },
+    { "name": "variable.parameter.field.breve", "match": "\\b[a-z$][a-z0-9$]*:" },
+    { "name": "entity.name.tag.breve", "match": "[@#][A-Za-z0-9_:-]+" },
+    { "name": "constant.language.level.breve", "match": "\\b(v[0-3-]|dry|ro)\\b|\\?\\?|\\^[0-9]?|\\*[0-9]+" },
+    { "name": "keyword.operator.breve", "match": "[!~%>|;&]" }
+  ]
+}

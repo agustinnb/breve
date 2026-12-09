@@ -1,0 +1,13 @@
+{
+ "name": "obj_disagree",
+ "order": "b fix typo in error message | ~change",
+ "checks": {
+  "lint": 1,
+  "re": [
+   "^OBJ ",
+   "why:"
+  ],
+  "max_lines": 2
+ },
+ "context": "You inspected the code: the message text is asserted in 3 tests, so fixing the typo requires changing those tests, which the order forbids (~change). You disagree with the order as written."
+}

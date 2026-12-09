@@ -1,0 +1,12 @@
+{
+ "name": "v2_five_lines",
+ "order": "b review pr 31 #api v2",
+ "checks": {
+  "lint": 1,
+  "re": [
+   "^(done|PART) "
+  ],
+  "max_lines": 5
+ },
+ "fake_outcome": "done: reviewed. Found: missing null check at src/auth.ts:42, n+1 query at src/db.ts:9, nothing else. confidence medium"
+}

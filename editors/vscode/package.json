@@ -1,0 +1,11 @@
+{
+  "name": "breve-language",
+  "displayName": "BREVE",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": { "vscode": "^1.80.0" },
+  "contributes": {
+    "languages": [{ "id": "breve", "aliases": ["BREVE"], "extensions": [".breve"] }],
+    "grammars": [{ "language": "breve", "scopeName": "source.breve", "path": "../breve.tmLanguage.json" }]
+  }
+}

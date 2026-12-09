@@ -1,0 +1,13 @@
+{
+ "name": "ok_one_line",
+ "order": "b fix login 500 #shop staging | ~db %npm test",
+ "checks": {
+  "lint": 1,
+  "re": [
+   "^done ",
+   "\\bver:"
+  ],
+  "max_lines": 1
+ },
+ "fake_outcome": "done: changed app/auth.ts line 42, tests 118/118 pass"
+}

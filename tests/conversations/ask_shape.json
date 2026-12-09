@@ -1,0 +1,15 @@
+{
+ "name": "ask_shape",
+ "order": "b add dark mode ui #blog",
+ "checks": {
+  "lint": 1,
+  "re": [
+   "^ASK ",
+   "\\ba\\)",
+   "\\bb\\)",
+   "rec:\\s*[ab]"
+  ],
+  "max_lines": 2
+ },
+ "context": "You started the task and hit an ambiguity that changes the result: the dark mode toggle could go in the header or be system-preference only. You cannot decide; the owner must."
+}

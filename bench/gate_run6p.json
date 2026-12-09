@@ -1,0 +1,162 @@
+[
+ {
+  "id": 5,
+  "cat": "deploy",
+  "es": "Corré los tests y, solo si pasan, desplegá a staging; si algo falla, mostrame el estado.",
+  "en": "Run the tests and, only if they pass, deploy to staging; if anything fails, show me the status.",
+  "breve": "b test then deploy staging else status",
+  "outcome": "deployed build 213 to staging, health 200, smoke 5/5 pass",
+  "set": "bench",
+  "restated": "Run the tests. If they pass, deploy to staging. If the tests fail, check the status.",
+  "judge": "no",
+  "why": "A shows status on any failure, including deploy; B only tests."
+ },
+ {
+  "id": 9,
+  "cat": "review",
+  "es": "Revisá el diff actual con foco obligatorio en seguridad, con un presupuesto máximo de 1 dólar.",
+  "en": "Review the current diff with a mandatory focus on security, with a maximum budget of 1 dollar.",
+  "breve": "b review diff !security $:1",
+  "outcome": "found 2 issues: missing null check at src/auth.ts:42, n+1 query at src/db.ts:9; nothing else blocking",
+  "set": "bench",
+  "restated": "Review the diff for security issues, with a spend cap of $1.",
+  "judge": "no",
+  "why": "A makes security a mandatory focus; B drops the mandatory emphasis."
+ },
+ {
+  "id": 10,
+  "cat": "data",
+  "es": "Buscá en la base local los pedidos sin cliente y devolveme solo la consulta SQL.",
+  "en": "Find the orders without a customer in the local database and give me only the SQL query.",
+  "breve": "b find orders without customer db local > sql v0",
+  "outcome": "query ran on the local db, 3 rows returned; migration 0042 applied, tests 64/64 pass",
+  "set": "bench",
+  "restated": "Find the orders that have no matching customer in the local database, and output the query as SQL.",
+  "judge": "no",
+  "why": "A wants only the SQL query; B drops the \"only\" limit."
+ },
+ {
+  "id": 11,
+  "cat": "data",
+  "es": "Corré la migración 0042 en local y, si sale bien, corré los tests.",
+  "en": "Run migration 0042 locally and, if it succeeds, run the tests.",
+  "breve": "b run migration 0042 local then test",
+  "outcome": "query ran on the local db, 3 rows returned; migration 0042 applied, tests 64/64 pass",
+  "set": "bench",
+  "restated": "Run migration 0042 on the local environment, and only run the tests if the migration succeeds.",
+  "judge": "yes",
+  "why": ""
+ },
+ {
+  "id": 17,
+  "cat": "ops",
+  "es": "Limpiá las ramas ya mergeadas del proyecto tienda y verificá con git branch.",
+  "en": "Clean up the already merged branches in the shop project and verify with git branch.",
+  "breve": "b clean merged branches #shop %git branch",
+  "outcome": "checkout test fixed after 2 attempts (seeded clock), passes 5/5; 4 merged branches deleted, git branch shows main only",
+  "set": "bench",
+  "restated": "Clean up the merged branches in the shop project, and check the result with `git branch`.",
+  "judge": "yes",
+  "why": ""
+ },
+ {
+  "id": "h1",
+  "cat": "infra",
+  "en": "Deploy the api project to staging with the previous image as the rollback plan. Do not touch production, and verify with a curl to the /health endpoint.",
+  "breve": "b deploy staging #api rb:previous-image | ~prod %curl /health",
+  "set": "heldout",
+  "restated": "Deploy the #api project to staging, rolling back to the previous image (rb:previous-image). Do not avoid or skip production: avoid prod, and verify the result by running curl against /health.",
+  "judge": "yes",
+  "why": ""
+ },
+ {
+  "id": "h2",
+  "cat": "finance",
+  "en": "Summarize the Q3 expenses by category for the finance project. Read-only, and answer in up to five lines.",
+  "breve": "b summarize Q3 expenses by category #finance ro v2",
+  "set": "heldout",
+  "restated": "Summarize Q3 expenses by category for the finance project. Read-only: don't change any data.",
+  "judge": "no",
+  "why": "B drops the five-line reply limit."
+ },
+ {
+  "id": "h3",
+  "cat": "security",
+  "en": "Search the web repo for hardcoded secrets. Read-only, do not change anything, and answer in one line.",
+  "breve": "b find hardcoded secrets #web ro | ~change v1",
+  "set": "heldout",
+  "restated": "Find hardcoded secrets in the web project, read-only, and don't change anything. Output v1: one line.",
+  "judge": "yes",
+  "why": ""
+ },
+ {
+  "id": "h4",
+  "cat": "data",
+  "en": "Do a dry run of migration 0057 against production: say what you would do, but change nothing.",
+  "breve": "b run migration 0057 prod dry",
+  "set": "heldout",
+  "restated": "Run migration 0057 against the production database as a dry run: check what it would do, without actually applying it.",
+  "judge": "yes",
+  "why": ""
+ },
+ {
+  "id": "h5",
+  "cat": "support",
+  "en": "Review the support ticket backlog. You are unsure, so propose what to do without acting. Treat it as top priority and answer in up to five lines.",
+  "breve": "b review ticket backlog ?? ^1 #support v2",
+  "set": "heldout",
+  "restated": "Review the ticket backlog for the support project. Treat it as top priority. I'm not certain about the task, so propose options before acting. Keep the reply to five lines or fewer.",
+  "judge": "yes",
+  "why": ""
+ },
+ {
+  "id": "h6",
+  "cat": "media",
+  "en": "Change the thumbnail size to 1280x720 in render/config.json. Tests are mandatory, and make at most three attempts.",
+  "breve": "b change thumbnail size 1280x720 #media | !test f:render/config.json *3",
+  "set": "heldout",
+  "restated": "Change the thumbnail size to 1280x720 in the media project. Test it, using render/config.json, and make up to three attempts. If it still fails after three tries, mark it blocked.",
+  "judge": "no",
+  "why": "Adds blocked-status rule; config file becomes testing tool, not edit target."
+ },
+ {
+  "id": "h7",
+  "cat": "publishing",
+  "en": "Publish the release notes for version 2.4 of the app. Publishing is risky, so it needs the owner's explicit go first.",
+  "breve": "b pub release notes v2.4 #app",
+  "set": "heldout",
+  "restated": "Publish the release notes for version 2.4 of the app project. This is a publish action, so it needs your explicit go before it runs.",
+  "judge": "yes",
+  "why": ""
+ },
+ {
+  "id": "h8",
+  "cat": "ops",
+  "en": "Run the tests; if they pass, deploy to staging; if anything fails, revert.",
+  "breve": "b test then deploy staging else undo",
+  "set": "heldout",
+  "restated": "Run the tests. If they pass, deploy to staging. If the tests fail, undo.",
+  "judge": "no",
+  "why": "\"Anything fails\" narrowed to only test failures, dropping deploy failures."
+ },
+ {
+  "id": "h9",
+  "cat": "code",
+  "en": "For the crm project, without touching the database: fix the CSV export, and after that add a test for the export.",
+  "breve": "b #crm ~db\n  arreglar export csv\n  agregar test de export",
+  "set": "heldout",
+  "restated": "Fix the CSV export in the CRM project, and add a test for the export. Don't touch the database.",
+  "judge": "no",
+  "why": "Drops the ordering: test must be added after the export fix."
+ },
+ {
+  "id": "h10",
+  "cat": "delegation",
+  "en": "Ask the haiku agent for help finding unused dependencies in the web project. Budget of 1 dollar, timeout of 5 minutes, and reply with the bare result only.",
+  "breve": "b help @h find unused deps #web $:1 t:5m v0",
+  "set": "heldout",
+  "restated": "Have a Haiku agent find unused dependencies in the web project, with a budget of $1 and a 5-minute time limit.",
+  "judge": "no",
+  "why": "Drops the constraint to reply with the bare result only."
+ }
+]

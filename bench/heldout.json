@@ -1,0 +1,92 @@
+[
+ {
+  "id": "h1",
+  "cat": "infra",
+  "en": "Deploy the api project to staging with the previous image as the rollback plan. Do not touch production, and verify with a curl to the /health endpoint.",
+  "breve": "b deploy staging #api rb:previous-image | ~prod %curl /health"
+ },
+ {
+  "id": "h2",
+  "cat": "finance",
+  "en": "Summarize the Q3 expenses by category for the finance project. Read-only, and answer in up to five lines.",
+  "breve": "b summarize Q3 expenses by category #finance ro v2"
+ },
+ {
+  "id": "h3",
+  "cat": "security",
+  "en": "Search the web repo for hardcoded secrets. Read-only, do not change anything, and answer in one line.",
+  "breve": "b find hardcoded secrets #web ro | ~change v1"
+ },
+ {
+  "id": "h4",
+  "cat": "data",
+  "en": "Do a dry run of migration 0057 against production: say what you would do, but change nothing.",
+  "breve": "b run migration 0057 prod dry"
+ },
+ {
+  "id": "h5",
+  "cat": "support",
+  "en": "Review the support ticket backlog. You are unsure, so propose what to do without acting. Treat it as top priority and answer in up to five lines.",
+  "breve": "b review ticket backlog ?? ^1 #support v2"
+ },
+ {
+  "id": "h6",
+  "cat": "media",
+  "en": "Change the thumbnail size to 1280x720 in render/config.json. Tests are mandatory, and make at most three attempts.",
+  "breve": "b change thumbnail size 1280x720 #media | !test f:render/config.json *3"
+ },
+ {
+  "id": "h7",
+  "cat": "publishing",
+  "en": "Publish the release notes for version 2.4 of the app. Publishing is risky, so it needs the owner's explicit go first.",
+  "breve": "b pub release notes v2.4 #app"
+ },
+ {
+  "id": "h8",
+  "cat": "ops",
+  "en": "Run the tests; if they pass, deploy to staging; if the tests fail, revert.",
+  "breve": "b test then deploy staging else undo"
+ },
+ {
+  "id": "h9",
+  "cat": "code",
+  "en": "For the crm project, without touching the database: fix the CSV export, and after that add a test for the export.",
+  "breve": "b #crm ~db\n  arreglar export csv\n  agregar test de export"
+ },
+ {
+  "id": "h10",
+  "cat": "delegation",
+  "en": "Ask the haiku agent for help finding unused dependencies in the web project. Budget of 1 dollar, timeout of 5 minutes, and reply with the bare result only.",
+  "breve": "b help @h find unused deps #web $:1 t:5m v0"
+ },
+ {
+  "id": "h11",
+  "cat": "privacy",
+  "en": "Review the privacy policy of the web project. Read-only, and answer in up to five lines.",
+  "breve": "b review privacy policy #web ro v2"
+ },
+ {
+  "id": "h12",
+  "cat": "sales",
+  "en": "Plan a follow-up for the Acme lead in the sales project: say what you would do but do nothing, in one line.",
+  "breve": "b plan follow-up for lead Acme #sales dry v1"
+ },
+ {
+  "id": "h13",
+  "cat": "ops",
+  "en": "Check the status of the api and of the db at the same time, and report both in one line.",
+  "breve": "b status api & status db v1"
+ },
+ {
+  "id": "h14",
+  "cat": "code",
+  "en": "Fix the broken image upload in the media project and verify by running the playwright tests. Do not touch the database.",
+  "breve": "b fix image upload #media | ~db %playwright test"
+ },
+ {
+  "id": "h15",
+  "cat": "ops",
+  "en": "Delete the unused staging volumes of the ops project. This is destructive, so it needs the owner's explicit go first.",
+  "breve": "b del unused volumes #ops staging"
+ }
+]
