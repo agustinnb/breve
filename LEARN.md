@@ -1,37 +1,31 @@
-# Learn BREVE in 10 minutes / BREVE en 10 minutos
+# Learn BREVE B4 in 2 minutes / BREVE B4 en 2 minutos
 
-## 1. The shape (2 min)
-`VERB obj [@who] [#proj] [k:v] [| rules]`
-`b fix login 500 #shop | ~db %npm test` = fix the login 500 error in project shop, do not touch the db, verify with `npm test`.
+(The 10-minute B3 notation tutorial is legacy; see `BREVE.md`. / El tutorial B3 es heredado: ver `BREVE.md`.)
 
-## 2. Replies (2 min)
-Replies start with a code: `done`, `PART`, `error`, `BLK`, `ASK`, `OBJ`, `HAND`.
-`done fix login 500 | f: auth.ts:42 | ver: npm test 118/118`
-`error test | at: auth.spec.ts:18 | e: expected 200, got 500`
-Plain text, never in backticks.
+## 1. Install (30 seconds)
+```sh
+curl -fsSL https://raw.githubusercontent.com/agustinnb/breve/main/core.md -o ~/.claude/breve.md
+printf '\n@~/.claude/breve.md\n' >> ~/.claude/CLAUDE.md
+```
+New sessions and subagents load it. Outside Claude Code, keep only the line for the model you use (see the README).
 
-## 3. Chains and limits (2 min)
-`b test then deploy staging else status`: deploy to staging only if the tests passed, otherwise show the status.
-`b fix flaky test *3 t:10m`: 3 tries, 10 minutes.
+## 2. What changes (30 seconds)
+You write orders as you always do, in plain language. The agent replies in one line: status, files, verification, with no greeting, no restating of the task and no closing summary. Haiku keeps every fact (status, what changed, verification, blocker). There is no notation to learn: no codes, verbs or fields.
 
-## 4. Safety (2 min)
-Risky things (deploy to prod, deleting data, paying, publishing) need your `go`. Without it the agent asks: `ASK deploy prod | a) go b) no | rec:b`. You answer `go`.
+## 3. Briefing other agents (30 seconds)
+When an agent briefs another agent (a subagent, a worker), write plain full sentences, never compressed notation. Compressed briefs lost 5% to 9% of the information in the benchmark. A good brief says the goal, the files, what not to touch and how to check the result, each in a normal sentence. Example: "Fix the 500 on login in the shop project. Only touch src/api.ts. Do not change the database. Run npm test and report the result."
 
-## 5. Detail levels (1 min)
-`v0` the bare result, `v1` one line (default), `v2` up to 5 lines, `v3` full, `v-` silent unless it fails.
+## 4. Check it works (30 seconds)
+Start a new session, give a small task and read the reply: one line with status, files and verification, and no summary after it. `tools/doctor.sh` checks the install (file present, import line, version line). If the reply is still long, the import line is probably missing or you are in an old session.
 
 ## Exercises / Ejercicios
-1. Write an order: add a retry to the api client in project shop, verify with `npm test`.
-2. What does `b refactor utils.ts ~api v2` ask for?
-3. The agent replies `done fix typo`. What is wrong with it?
-4. Write the order: run tests, deploy to staging if they pass, else show the status.
-5. The agent gets `b deploy prod #shop` and you have not said `go`. What must it reply?
-6. How do you ask for the answer to be only the bare result?
+1. Which three things does a one-line reply carry?
+2. Why are briefs between agents written in full sentences?
+3. You use Codex and the model name is not in the prompt. What do you keep?
+4. Does B4 decide whether a deploy to production is allowed?
 
 ## Answers / Respuestas
-1. `b add retry to api client #shop | %npm test`
-2. Refactor `utils.ts`, do not touch the api, reply in up to 5 lines.
-3. No `ver:`: without it `done` counts as `PART`.
-4. `b test then deploy staging else status`
-5. `ASK deploy prod | a) go b) no | rec:b`: never act, never `error`.
-6. Add `v0`.
+1. Status, files, verification.
+2. Compressed briefs lost 5% to 9% of the information.
+3. Only the line for the model you use, plus the briefs line.
+4. No. Safety stays with the host and your project rules.

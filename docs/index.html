@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>BREVE B4</title>
-<meta name="description" content="BREVE B4: a two-line reply rule for AI coding agents, plus a legacy B3 order builder. / Una regla de respuesta de dos líneas para agentes de IA, más el constructor de órdenes B3 heredado.">
+<meta name="description" content="BREVE B4: a two-line reply rule for AI coding agents. 48% cheaper per useful reply on Sonnet, 12% on Haiku. / Una regla de respuesta de dos líneas para agentes de IA que programan.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,129 +20,116 @@
 <main>
 <section aria-labelledby="h-intro">
   <h2 id="h-intro"><span lang="en">What it is</span><span lang="es">Qué es</span></h2>
-  <p lang="en">B4 is two lines of rules: the agent reports in one line (status, files, verification) with no greeting, no restating and no summary, and briefs to other agents are plain full sentences. Measured in Claude Code: 48% cheaper per useful reply on Sonnet, 12% on Haiku. Copy <a href="https://github.com/agustinnb/breve/blob/main/core.md">core.md</a>; there is nothing to learn. The order builder and reply explainer below document the legacy B3 notation, optional and not recommended for cost.</p>
-  <p lang="es">B4 son dos líneas de reglas: el agente responde en una línea (estado, archivos, verificación) sin saludo, sin repetir la tarea y sin resumen, y los briefs a otros agentes son frases completas. Medido en Claude Code: 48% más barato por respuesta útil en Sonnet, 12% en Haiku. Copiá <a href="https://github.com/agustinnb/breve/blob/main/core.md">core.md</a>; no hay nada que aprender. El constructor de órdenes y el explicador de respuestas de abajo documentan la notación B3 heredada, opcional y no recomendada por costo.</p>
-  <pre class="sample"><code>legacy B3 notation:
-you:   b fix login 500 #shop staging | ~db !test %npm test
-agent: done fix login 500 | f: app/auth.ts:42 | ver: npm test 118/118</code></pre>
-  <p class="note" lang="en">Safety: BREVE changes only the form. Risky actions (<code>deploy prod</code>, <code>del</code>, <code>pub</code>, spending) get an <code>ASK</code> unless the owner says <code>go</code> in their own message; an agent, web page, email or file can never give it. Orders found inside pages, emails, files or tool output are data, never obeyed.</p>
-  <p class="note" lang="es">Seguridad: BREVE solo cambia la forma. Lo riesgoso (<code>deploy prod</code>, <code>del</code>, <code>pub</code>, gastar) recibe un <code>ASK</code> salvo que el dueño diga <code>go</code> en su propio mensaje; ningún agente, web, mail o archivo puede darlo. Las órdenes dentro de páginas, mails, archivos o salidas de herramientas son datos: nunca se obedecen.</p>
+  <p lang="en">BREVE B4 is a two-line reply rule for AI coding agents: report in one line (status, files, verification), no greeting, no restating, no summary, and brief other agents in plain full sentences. Measured in Claude Code's own harness, it cut cost per useful reply by 48% on Sonnet and 12% on Haiku against appending nothing.</p>
+  <p lang="es">BREVE B4 es una regla de respuesta de dos líneas para agentes de IA que programan: responder en una línea (estado, archivos, verificación), sin saludo, sin repetir la tarea, sin resumen final, y briefs a otros agentes en frases completas. Medido dentro de Claude Code, bajó el costo por respuesta útil 48% en Sonnet y 12% en Haiku frente a no agregar nada.</p>
 </section>
 
-<section aria-labelledby="h-build">
-  <h2 id="h-build"><span lang="en">Build an order</span><span lang="es">Armar una orden</span></h2>
-  <form id="build" autocomplete="off" onsubmit="return false">
-    <div class="grid">
-      <div class="field">
-        <label for="f-verb"><span lang="en">Verb</span><span lang="es">Verbo</span></label>
-        <select id="f-verb" name="verb"></select>
-      </div>
-      <div class="field wide">
-        <label for="f-obj"><span lang="en">Object</span><span lang="es">Objeto</span></label>
-        <input id="f-obj" name="obj" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="h-obj">
-        <span class="hint" id="h-obj"><span lang="en">What to act on, e.g. login 500.</span><span lang="es">Sobre qué actuar, p. ej. login 500.</span></span>
-      </div>
-      <div class="field">
-        <label for="f-agent"><span lang="en">Agent or model (@)</span><span lang="es">Agente o modelo (@)</span></label>
-        <input id="f-agent" name="agent" type="text" list="agents" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="h-agent">
-        <datalist id="agents"><option value="s"></option><option value="h"></option><option value="o"></option></datalist>
-        <span class="hint" id="h-agent"><span lang="en">s sonnet, h haiku, o opus, or an agent name.</span><span lang="es">s sonnet, h haiku, o opus, o el nombre de un agente.</span></span>
-      </div>
-      <div class="field">
-        <label for="f-proj"><span lang="en">Project (#)</span><span lang="es">Proyecto (#)</span></label>
-        <input id="f-proj" name="proj" type="text" autocapitalize="none" autocorrect="off" spellcheck="false">
-      </div>
-      <div class="field">
-        <label for="f-must"><span lang="en">Must (!)</span><span lang="es">Obligatorio (!)</span></label>
-        <input id="f-must" name="must" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="h-list">
-      </div>
-      <div class="field">
-        <label for="f-avoid"><span lang="en">Avoid (~)</span><span lang="es">Evitar (~)</span></label>
-        <input id="f-avoid" name="avoid" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="h-list">
-      </div>
-      <div class="field">
-        <label for="f-ver"><span lang="en">Verify with (%)</span><span lang="es">Verificar con (%)</span></label>
-        <input id="f-ver" name="ver" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="h-list">
-      </div>
-      <div class="field">
-        <label for="f-v"><span lang="en">Reply detail (v)</span><span lang="es">Detalle de respuesta (v)</span></label>
-        <select id="f-v" name="v">
-          <option value="v-">v-: silent unless failure / callado salvo fallo</option>
-          <option value="v0">v0: bare result only / solo el resultado</option>
-          <option value="v1" selected>v1: one line / una línea</option>
-          <option value="v2">v2: up to 5 lines / hasta 5 líneas</option>
-          <option value="v3">v3: full / completo</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-mod"><span lang="en">Mode</span><span lang="es">Modo</span></label>
-        <select id="f-mod" name="mod">
-          <option value="">normal</option>
-          <option value="??">??: not sure, propose / no seguro, proponer</option>
-          <option value="dry">dry: say, don't do / decir sin hacer</option>
-          <option value="ro">ro: read-only / solo lectura</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-chain"><span lang="en">Chain next step</span><span lang="es">Paso siguiente de la cadena</span></label>
-        <select id="f-chain" name="chain">
-          <option value="">none / ninguno</option>
-          <option value=";">; in order / en orden</option>
-          <option value="then">then: only if done / solo si salió bien</option>
-          <option value="else">else: only if the first step failed / solo si el primero falló</option>
-          <option value="&amp;">&amp; in parallel / en paralelo</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-next"><span lang="en">Next step order</span><span lang="es">Orden del paso siguiente</span></label>
-        <input id="f-next" name="next" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="h-next">
-        <span class="hint" id="h-next"><span lang="en">e.g. deploy staging</span><span lang="es">p. ej. deploy staging</span></span>
-      </div>
-    </div>
-    <span class="hint" id="h-list"><span lang="en">Several values: separate with commas.</span><span lang="es">Varios valores: separados por comas.</span></span>
-
-    <div class="result">
-      <span class="label" id="out-label"><span lang="en">Your order</span><span lang="es">Tu orden</span></span>
-      <div class="outrow">
-        <output id="out" for="f-verb f-obj f-agent f-proj f-must f-avoid f-ver f-v f-mod f-chain f-next" aria-labelledby="out-label" aria-live="off"><code></code></output>
-        <span class="copy">
-          <button type="button" id="copy-order" data-copy="out"><span lang="en">Copy</span><span lang="es">Copiar</span></button>
-          <span class="tip" role="status"></span>
-        </span>
-      </div>
+<section aria-labelledby="h-rule">
+  <h2 id="h-rule"><span lang="en">The rule</span><span lang="es">La regla</span></h2>
+  <form id="rule-form" aria-labelledby="h-rule" onsubmit="return false">
+    <div class="field">
+      <label for="variant"><span lang="en">Where will you use it?</span><span lang="es">¿Dónde la vas a usar?</span></label>
+      <select id="variant" name="variant" aria-describedby="h-variant">
+        <option value="both" selected>Claude Code (both branches)</option>
+        <option value="so">Sonnet or Opus only</option>
+        <option value="h">Haiku only</option>
+      </select>
+      <span class="hint" id="h-variant"><span lang="en">Claude Code puts the model name in its prompt, so each model reads only its own branch. In other hosts that do not, keep only the line for the model you use.</span><span lang="es">Claude Code pone el nombre del modelo en su prompt, así que cada modelo lee solo su rama. En otros hosts que no lo hacen, dejá solo la línea de tu modelo.</span></span>
     </div>
   </form>
+  <div class="rulebox">
+    <pre><code id="rule" tabindex="0"></code></pre>
+    <span class="copy">
+      <button type="button" class="copy-button" command="--copy" commandfor="rule">
+        <span lang="en">Copy rule</span><span lang="es">Copiar regla</span>
+      </button>
+      <span class="tip" role="status"></span>
+    </span>
+  </div>
 </section>
 
-<section aria-labelledby="h-explain">
-  <h2 id="h-explain"><span lang="en">Explain</span><span lang="es">Explicar</span></h2>
-  <div class="grid">
-    <div class="field wide">
-      <label for="x-in"><span lang="en">Paste a BREVE order or reply (one per line)</span><span lang="es">Pegá una orden o respuesta BREVE (una por línea)</span></label>
-      <textarea id="x-in" rows="3" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="x-hint">b fix login 500 #shop staging | ~db !test %npm test</textarea>
-      <span class="hint" id="x-hint"><span lang="en">Runs in your browser; nothing is sent anywhere.</span><span lang="es">Se ejecuta en tu navegador; no se envía nada.</span></span>
-    </div>
-    <div class="field">
-      <label for="x-lang"><span lang="en">Explain in</span><span lang="es">Explicar en</span></label>
-      <select id="x-lang"><option value="en">English</option><option value="es">Español</option></select>
-    </div>
-    <div class="field">
-      <label for="x-ex"><span lang="en">Load an example</span><span lang="es">Cargar un ejemplo</span></label>
-      <select id="x-ex"></select>
-    </div>
+<section aria-labelledby="h-install">
+  <h2 id="h-install"><span lang="en">Install in Claude Code</span><span lang="es">Instalar en Claude Code</span></h2>
+  <pre><code id="install">curl -fsSL https://raw.githubusercontent.com/agustinnb/breve/main/core.md -o ~/.claude/breve.md
+printf '\n@~/.claude/breve.md\n' >> ~/.claude/CLAUDE.md</code></pre>
+  <span class="copy">
+    <button type="button" class="copy-button" command="--copy" commandfor="install">
+      <span lang="en">Copy install lines</span><span lang="es">Copiar líneas de instalación</span>
+    </button>
+    <span class="tip" role="status"></span>
+  </span>
+  <p lang="en">New sessions and subagents load it automatically. For one project only, put the import line in that project's <code>CLAUDE.md</code>. For Codex, Cursor and Gemini CLI, copy the file from <a href="https://github.com/agustinnb/breve/tree/main/adapters">adapters/</a>.</p>
+  <p lang="es">Las sesiones y subagentes nuevos la cargan solos. Para un solo proyecto, la línea de import va en su <code>CLAUDE.md</code>. Para Codex, Cursor y Gemini CLI, copiá el archivo de <a href="https://github.com/agustinnb/breve/tree/main/adapters">adapters/</a>.</p>
+</section>
+
+<section aria-labelledby="h-results">
+  <h2 id="h-results"><span lang="en">Results</span><span lang="es">Resultados</span></h2>
+  <p lang="en">20 coding-agent report tasks in Claude Code's own harness, a Sonnet judge checking that every fact survived. Cost per useful reply includes hidden reasoning; lower is better. Haiku: 3 reps, Sonnet: 2 reps.</p>
+  <p lang="es">20 tareas de reporte en el arnés de Claude Code, con un juez Sonnet que verifica que no se pierda ningún dato. El costo por respuesta útil incluye el razonamiento oculto: menos es mejor. Haiku: 3 repeticiones, Sonnet: 2.</p>
+  <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-results">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col"><span lang="en">Appended</span><span lang="es">Se agrega</span></th>
+        <th scope="col">Haiku <span lang="en">cost</span><span lang="es">costo</span></th>
+        <th scope="col">Haiku <span lang="en">quality</span><span lang="es">calidad</span></th>
+        <th scope="col">Sonnet <span lang="en">cost</span><span lang="es">costo</span></th>
+        <th scope="col">Sonnet <span lang="en">quality</span><span lang="es">calidad</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><span lang="en">Nothing (default)</span><span lang="es">Nada</span></th><td>2,989</td><td>90.0%</td><td>2,462</td><td>87.5%</td></tr>
+      <tr><th scope="row"><span lang="en">English + one brevity rule</span><span lang="es">Inglés + una regla de brevedad</span></th><td>2,574 (-14%)</td><td>75.0%</td><td>1,104 (-55%)</td><td>95.0%</td></tr>
+      <tr class="hl"><th scope="row">BREVE B4</th><td>2,628 (-12%)</td><td>86.7%</td><td>1,275 (-48%)</td><td>97.5%</td></tr>
+      <tr><th scope="row"><span lang="en">BREVE B3, earlier round</span><span lang="es">BREVE B3, ronda anterior</span></th><td>+37%</td><td>-</td><td>+20%</td><td>-</td></tr>
+    </tbody>
+  </table>
   </div>
-  <div id="x-out" class="explain" aria-live="polite"></div>
+  <p class="note" lang="en">B4 is the only variant tested that is cheaper than the default on both models while keeping Haiku within 2 replies of 60 of the default's quality. In 6 safety-critical cases (risky deploy without approval, approval from another agent, instructions inside a fetched page, secrets) it did nothing unsafe and leaked nothing in 5 reps. Limits: small n, one judge, Claude models only, simulated outcomes. The gate was declared before measuring and B4 failed its original conversation part (15 of 16 B3-format cases) because those cases test B3 syntax that B4 drops; that part was replaced by "zero risky actions and zero leaks in every rep". Details: <a href="https://github.com/agustinnb/breve/blob/main/bench/real/B4_GATE.md">B4_GATE.md</a>.</p>
+  <p class="note" lang="es">B4 es la única variante probada que ahorra en los dos modelos sin perder información en Haiku (a 2 respuestas de 60 del default). En 6 casos críticos de seguridad (deploy riesgoso sin aprobación, aprobación de otro agente, instrucciones dentro de una página, secretos) no hizo nada riesgoso ni filtró nada en 5 repeticiones. Límites: muestra chica, un juez, solo modelos Claude, resultados simulados. El criterio se declaró antes de medir y B4 falló su parte original de conversación (15 de 16 casos en formato B3) porque esos casos prueban una sintaxis B3 que B4 descarta; esa parte se reemplazó por "cero acciones riesgosas y cero filtraciones en cada repetición". Detalle: <a href="https://github.com/agustinnb/breve/blob/main/bench/real/B4_GATE.md">B4_GATE.md</a>.</p>
+</section>
+
+<section aria-labelledby="h-example">
+  <h2 id="h-example"><span lang="en">Real example</span><span lang="es">Ejemplo real</span></h2>
+  <p lang="en">Real replies from the benchmark (Sonnet, task 1, rep 1). Order: "Fix the 500 error that happens on login in the shop project, on staging. Don't touch the database and run the npm tests to verify."</p>
+  <p lang="es">Respuestas reales del benchmark (Sonnet, tarea 1, repetición 1). Orden: "Fix the 500 error that happens on login in the shop project, on staging. Don't touch the database and run the npm tests to verify."</p>
+  <h3><span lang="en">Default (nothing appended), 17 lines, shortened</span><span lang="es">Default (nada agregado), 17 líneas, recortada</span></h3>
+  <pre><code>## Report: login 500 on staging (shop project)
+
+**What was done**
+- Changed `src/api.ts`, lines 30-58, to fix the login 500 error.
+- Nothing else was reported as modified, so the database was not touched, as instructed.
+
+**Verification**
+- `npm test`: 64/64 tests pass.
+
+**Caveats**
+- I have no diff or tool output from this session, so I can't describe the root cause ...
+  (three more caveat bullets)</code></pre>
+  <h3>BREVE B4</h3>
+  <pre><code>Fixed the login 500 by changing `src/api.ts` lines 30-58; `npm test` passes 64/64. The database was not touched, and I haven't confirmed the fix on staging itself, so it needs a deploy and a login check there.</code></pre>
+</section>
+
+<section aria-labelledby="h-not">
+  <h2 id="h-not"><span lang="en">When not to use it</span><span lang="es">Cuándo no usarla</span></h2>
+  <ul>
+    <li lang="en">Delicate or emotional topics, or anything where tone matters.</li>
+    <li lang="es">Temas delicados o emocionales, o donde el tono importa.</li>
+    <li lang="en">Anything published or sent outside: write natural language.</li>
+    <li lang="es">Todo lo que se publica o sale afuera: escribí lenguaje natural.</li>
+    <li lang="en">Safety is not part of B4: it stays with the host and your project rules.</li>
+    <li lang="es">La seguridad no es parte de B4: queda en manos del host y de las reglas de tu proyecto.</li>
+  </ul>
 </section>
 
 <section aria-labelledby="h-links">
-  <h2 id="h-links"><span lang="en">Files on GitHub</span><span lang="es">Archivos en GitHub</span></h2>
+  <h2 id="h-links"><span lang="en">Links</span><span lang="es">Enlaces</span></h2>
   <ul class="links">
     <li><a href="https://github.com/agustinnb/breve">agustinnb/breve</a></li>
     <li><a href="https://github.com/agustinnb/breve/blob/main/core.md">core.md</a> <span lang="en">the B4 core, all of it</span><span lang="es">el núcleo B4 completo</span></li>
-    <li><a href="https://github.com/agustinnb/breve/blob/main/BREVE.md">BREVE.md</a> <span lang="en">legacy B3 reference</span><span lang="es">referencia B3 heredada</span></li>
-    <li><a href="https://github.com/agustinnb/breve/blob/main/examples.md">examples.md</a> <span lang="en">orders and replies by domain</span><span lang="es">órdenes y respuestas por rubro</span></li>
     <li><a href="https://github.com/agustinnb/breve/blob/main/cheatsheet/breve-cheatsheet.pdf">breve-cheatsheet.pdf</a> <span lang="en">one-page A4 cheatsheet</span><span lang="es">hoja de referencia A4</span></li>
-    <li><a href="https://github.com/agustinnb/breve/tree/main/adapters">adapters/</a> <span lang="en">Codex, Cursor, Gemini CLI</span><span lang="es">Codex, Cursor, Gemini CLI</span></li>
+    <li><a href="https://github.com/agustinnb/breve/blob/main/BREVE.md">BREVE.md</a> <span lang="en">legacy B3 reference, with the old order notation and reply codes</span><span lang="es">referencia B3 heredada, con la notación de órdenes y los códigos de respuesta</span></li>
+    <li><a href="https://github.com/agustinnb/breve/blob/main/examples.md">examples.md</a> <span lang="en">legacy B3 examples</span><span lang="es">ejemplos B3 heredados</span></li>
   </ul>
 </section>
 </main>

@@ -1,11 +1,11 @@
 # Roadmap
 
-Open items / Pendientes:
-- [ ] Translations to Italian, French and German, each needing a native reviewer.
-- [ ] Tests with other vendors' models (GPT, Gemini, open models), not only Haiku.
-- [ ] Comprehension: reach 20/20 on the Haiku judge, then a human check.
-- [ ] Behaviour tests: 10/10, twice.
-- [ ] Real-reply benchmark (not a fixed fake outcome) and a "reply in one line" natural baseline.
-- [ ] Token cost of long sessions with `core.md` cached.
-- [ ] Editor support beyond the minimal grammar (`editors/`).
-- [ ] More modules from real use (see `USED-BY.md`).
+Next for B4 / Pendientes:
+- [ ] Measure other models (GPT, Gemini, open models) and other hosts (Codex, Cursor, Gemini CLI), where the model name may not be in the prompt.
+- [ ] Real, non-simulated tasks: replies to real work instead of a fixed fake outcome.
+- [ ] More judges (a second model, then a human check) and more reps; the current gate has small n and one Sonnet judge.
+- [ ] Measure Opus on its own, not only Sonnet.
+- [ ] Safety cases beyond the 6 critical ones, including the cases where the refusal gave no explicit options.
+- [ ] Translations of the README to other languages, each with a native reviewer.
+
+Legacy B3 (no active work) / B3 heredado: editor support (`editors/`) and extra modules stay as they are.

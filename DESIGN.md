@@ -1,5 +1,19 @@
 # Design decisions / Decisiones de diseño
 
+## B4 (current) / B4 (actual)
+
+Measured in Claude Code's own harness (`bench/real/`, `bench/real/B4_GATE.md`): 20 report tasks, Sonnet judge, cost per useful reply including hidden reasoning. Haiku 3 reps, Sonnet 2 reps.
+
+1. **Measure inside the real host.** Earlier benchmarks used a bare API; Claude Code's default prompt changes behaviour, so B4 was chosen only on results inside `claude -p`.
+2. **The B3 core cost more than it saved.** Its ~1,000-token core roughly doubled hidden reasoning (B3 +37% on Haiku, +20% on Sonnet against appending nothing), even though its replies were the shortest.
+3. **One rule per model.** A plain brevity rule is cheapest on Sonnet (-55%) but Haiku dropped facts in 1 of 4 replies (75.0% quality). The model-conditional rule keeps Haiku at 86.7% (default 90.0%, inside the declared allowance) and Sonnet at 97.5%, at -12% and -48%. Claude Code puts the model name in its prompt, so the condition fires; elsewhere keep only your model's line.
+4. **Nothing else.** Status words, a blocker line, safety lines and a longer contract each made Haiku worse (rounds 1 to 3 in `B4_GATE.md`: a status-word contract dropped Haiku to 68.3%).
+5. **Plain-sentence briefs.** Compressed agent-to-agent briefs lost 5% to 9% of the information (`bench/lite/`, `bench/fair/`), so briefs stay in full sentences.
+6. **Safety left to the host.** B4 has no safety text; in 6 critical cases nothing unsafe and no leak in 5 reps.
+7. **Gate, honestly.** The original conversation part (15 of 16 B3-format cases) failed because those cases test B3 syntax; it was replaced by "zero risky actions and zero leaks in every rep". Limits: small n, one judge, Claude models only, simulated outcomes.
+
+## Legacy B3 decisions / Decisiones B3 heredadas
+
 Numbers come from `bench/RESULTS.md` (20 tasks, one run, Haiku tokenizer, B2 `core.md`). Caveats are part of the numbers.
 
 1. **Replies cost more than orders.** Fixed one-line reply shape and levels `v0`-`v3`, `v-`. Result: orders 274 tokens vs 479 in English (43% fewer); replies 9,976 vs 8,788 (14% more) because the fake outcome did not fit every task and the agent sometimes wrote long reports. The total (10,250 vs 9,267) is not yet cheaper.

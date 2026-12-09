@@ -22,12 +22,12 @@ Briefs to other agents: plain full sentences, never compressed.
 |---|---|
 | [`core.md`](core.md) | BREVE B4: the whole core, about 100 tokens. / El núcleo B4 completo. |
 | [`BREVE.md`](BREVE.md) | Legacy B3 full bilingual reference. / Referencia B3 heredada. |
-| [`pt/BREVE.md`](pt/BREVE.md) | Legacy B3 reference, Portuguese (pt-BR). |
+| [`pt/README.md`](pt/README.md), [`pt/BREVE.md`](pt/BREVE.md) | B4 summary in Portuguese (pt-BR); legacy B3 reference. |
 | [`modules/`](modules) | Legacy B3 domain vocabulary (dev, data, ops, marketing, sales, support, finance, design, media, privacy-legal), 150 tokens or fewer each. |
 | [`examples.md`](examples.md) | Legacy B3 orders and replies per domain. / Ejemplos B3 por rubro. |
 | [`adapters/`](adapters) | `AGENTS.md` (Codex), `.cursorrules` (Cursor), `GEMINI.md` (Gemini CLI). |
 | [`skill/b/SKILL.md`](skill/b/SKILL.md) | Legacy B3 Claude Code skill `/b <order>`. |
-| [`GRAMMAR.md`](GRAMMAR.md), [`LEARN.md`](LEARN.md), [`FAQ.md`](FAQ.md), [`MIGRATION.md`](MIGRATION.md), [`DESIGN.md`](DESIGN.md), [`ROADMAP.md`](ROADMAP.md), [`TEAMS.md`](TEAMS.md) | Grammar, 10-minute tutorial, questions, B1→B3→B4 mapping, decisions with bench numbers, roadmap, teams. |
+| [`GRAMMAR.md`](GRAMMAR.md), [`LEARN.md`](LEARN.md), [`FAQ.md`](FAQ.md), [`MIGRATION.md`](MIGRATION.md), [`DESIGN.md`](DESIGN.md), [`ROADMAP.md`](ROADMAP.md), [`TEAMS.md`](TEAMS.md) | Grammar, 2-minute B4 guide, questions, B1→B3→B4 mapping, decisions with bench numbers, roadmap, teams. |
 | [`editors/`](editors) | Minimal TextMate grammar and VS Code language for `*.breve` (not published). |
 | `tools/`, `bench/`, `tests/` | Token counter, linter, benchmark, behaviour tests. |
 | `CHANGELOG.md`, `USED-BY.md`, `CONTRIBUTING.md` | History, users, how to contribute. |

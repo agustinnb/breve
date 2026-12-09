@@ -7,7 +7,7 @@
 - Safety is left to the host (Claude Code) and project rules; B4 has no safety text of its own.
 - B3 notation (`BREVE.md`, `GRAMMAR.md`, `modules/`, `pt/`, skill `b`, `tools/lint.py` message linter) is kept as legacy: optional, not recommended for cost. Each file has a banner.
 - Tests: B3 format conversation cases moved to `tests/conversations_b3/` (not run); `tests/conversations/` keeps the 4 safety and no-leak cases, with plain-English orders and checks adapted to B4. `tools/lint.py --repo` now expects `core.md` to be B4 and the legacy references B3.
-- Adapters regenerated from `core.md`. The cheatsheet PNG/PDF and the `docs/` order builder still show B3 notation (marked legacy).
+- Adapters regenerated from `core.md`. The `docs/` page, the cheatsheet PNG/PDF, `LEARN.md`, `FAQ.md`, `DESIGN.md`, `ROADMAP.md`, `TEAMS.md`, `CONTRIBUTING.md` and `pt/README.md` present B4; the `docs/` order builder and reply explainer were removed (B3 notation lives in `BREVE.md`).
 
 ## B3 (2026-12-08)
 - Measured fixes: `core.md` was about 795 tokens, not 450; B3 limit is now 1,000 (993 measured; first 650, raised after the comprehension gate) (`tools/count.sh`, Haiku tokenizer). Claims updated everywhere.
