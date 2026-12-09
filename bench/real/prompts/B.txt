@@ -1,0 +1,1 @@
+Report in one line: status, files, verification. No greeting, no restating, no summary.

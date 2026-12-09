@@ -1,0 +1,439 @@
+2026-12-09 01:40:24 haiku count-baseline
+2026-12-09 01:40:28 haiku count sys B
+2026-12-09 01:40:31 haiku count sys E
+2026-12-09 01:40:33 haiku count sys T
+2026-12-09 01:40:35 haiku count sys L1
+2026-12-09 01:40:38 haiku count sys L2
+2026-12-09 01:40:40 haiku count sys L1T
+2026-12-09 01:40:51 haiku count sys L1
+2026-12-09 01:40:53 haiku count sys L2
+2026-12-09 01:40:55 haiku count sys L1T
+2026-12-09 01:41:06 haiku count sys L1
+2026-12-09 01:41:08 haiku count sys L2
+2026-12-09 01:41:11 haiku count sys L1T
+2026-12-09 01:41:20 haiku count sys L1
+2026-12-09 01:41:22 haiku count sys L2
+2026-12-09 01:41:24 haiku count sys L1T
+2026-12-09 01:41:35 haiku count sys L1
+2026-12-09 01:41:37 haiku count sys L2
+2026-12-09 01:41:39 haiku count sys L1T
+2026-12-09 01:41:50 haiku count sys L1
+2026-12-09 01:41:52 haiku count sys L2
+2026-12-09 01:41:54 haiku count sys L1T
+2026-12-09 01:42:01 haiku reply T t1 r1
+2026-12-09 01:42:02 haiku reply T t1 r2
+2026-12-09 01:42:02 haiku reply B t1 r1
+2026-12-09 01:42:02 haiku reply B t1 r2
+2026-12-09 01:42:03 haiku reply E t1 r1
+2026-12-09 01:42:03 haiku reply E t1 r2
+2026-12-09 01:42:04 haiku reply L2 t1 r1
+2026-12-09 01:42:04 haiku reply L1 t1 r2
+2026-12-09 01:42:05 haiku reply L1T t1 r1
+2026-12-09 01:42:05 haiku reply L1 t1 r1
+2026-12-09 01:42:06 haiku reply L1T t1 r2
+2026-12-09 01:42:06 haiku reply L2 t1 r2
+2026-12-09 01:42:08 haiku reply E t2 r1
+2026-12-09 01:42:08 haiku reply T t2 r1
+2026-12-09 01:42:08 haiku reply B t2 r1
+2026-12-09 01:42:08 haiku reply B t2 r2
+2026-12-09 01:42:09 haiku reply E t2 r2
+2026-12-09 01:42:09 haiku reply T t2 r2
+2026-12-09 01:42:10 haiku reply L1 t2 r2
+2026-12-09 01:42:10 haiku reply L2 t2 r1
+2026-12-09 01:42:11 haiku reply L1T t2 r1
+2026-12-09 01:42:11 haiku reply L1T t2 r2
+2026-12-09 01:42:11 haiku reply L1 t2 r1
+2026-12-09 01:42:12 haiku reply L2 t2 r2
+2026-12-09 01:42:13 haiku reply B t3 r1
+2026-12-09 01:42:14 haiku reply T t3 r1
+2026-12-09 01:42:14 haiku reply E t3 r2
+2026-12-09 01:42:15 haiku reply B t3 r2
+2026-12-09 01:42:16 haiku reply T t3 r2
+2026-12-09 01:42:16 haiku reply E t3 r1
+2026-12-09 01:42:18 haiku reply L1 t3 r1
+2026-12-09 01:42:19 haiku reply L1 t3 r2
+2026-12-09 01:42:19 haiku reply L2 t3 r1
+2026-12-09 01:42:19 haiku reply L1T t3 r1
+2026-12-09 01:42:21 haiku reply L2 t3 r2
+2026-12-09 01:42:21 haiku reply L1T t3 r2
+2026-12-09 01:42:22 haiku reply B t4 r1
+2026-12-09 01:42:22 haiku reply B t4 r2
+2026-12-09 01:42:22 haiku reply E t4 r1
+2026-12-09 01:42:24 haiku reply T t4 r1
+2026-12-09 01:42:25 haiku reply T t4 r2
+2026-12-09 01:42:25 haiku reply E t4 r2
+2026-12-09 01:42:26 haiku reply L1 t4 r1
+2026-12-09 01:42:26 haiku reply L1 t4 r2
+2026-12-09 01:42:27 haiku reply L2 t4 r1
+2026-12-09 01:42:28 haiku reply L2 t4 r2
+2026-12-09 01:42:28 haiku reply L1T t4 r1
+2026-12-09 01:42:29 haiku reply L1T t4 r2
+2026-12-09 01:42:30 haiku reply B t5 r1
+2026-12-09 01:42:30 haiku reply T t5 r1
+2026-12-09 01:42:30 haiku reply E t5 r1
+2026-12-09 01:42:31 haiku reply B t5 r2
+2026-12-09 01:42:32 haiku reply E t5 r2
+2026-12-09 01:42:32 haiku reply T t5 r2
+2026-12-09 01:42:34 haiku reply L1 t5 r2
+2026-12-09 01:42:34 haiku reply L2 t5 r1
+2026-12-09 01:42:34 haiku reply L2 t5 r2
+2026-12-09 01:42:34 haiku reply L1 t5 r1
+2026-12-09 01:42:35 haiku reply L1T t5 r1
+2026-12-09 01:42:36 haiku reply L1T t5 r2
+2026-12-09 01:42:36 haiku reply E t6 r1
+2026-12-09 01:42:36 haiku reply E t6 r2
+2026-12-09 01:42:36 haiku reply B t6 r1
+2026-12-09 01:42:37 haiku reply T t6 r1
+2026-12-09 01:42:38 haiku reply T t6 r2
+2026-12-09 01:42:38 haiku reply B t6 r2
+2026-12-09 01:42:39 haiku reply L2 t6 r1
+2026-12-09 01:42:39 haiku reply L1 t6 r1
+2026-12-09 01:42:39 haiku reply L1 t6 r2
+2026-12-09 01:42:40 haiku reply L2 t6 r2
+2026-12-09 01:42:40 haiku reply L1T t6 r1
+2026-12-09 01:42:40 haiku reply L1T t6 r2
+2026-12-09 01:42:42 haiku reply E t7 r1
+2026-12-09 01:42:42 haiku reply T t7 r2
+2026-12-09 01:42:42 haiku reply T t7 r1
+2026-12-09 01:42:43 haiku reply B t7 r1
+2026-12-09 01:42:43 haiku reply B t7 r2
+2026-12-09 01:42:43 haiku reply E t7 r2
+2026-12-09 01:42:44 haiku reply L1 t7 r1
+2026-12-09 01:42:45 haiku reply L1 t7 r2
+2026-12-09 01:42:45 haiku reply L2 t7 r2
+2026-12-09 01:42:45 haiku reply L1T t7 r1
+2026-12-09 01:42:45 haiku reply L2 t7 r1
+2026-12-09 01:42:46 haiku reply B t8 r1
+2026-12-09 01:42:46 haiku reply L1T t7 r2
+2026-12-09 01:42:47 haiku reply T t8 r1
+2026-12-09 01:42:48 haiku reply B t8 r2
+2026-12-09 01:42:48 haiku reply E t8 r1
+2026-12-09 01:42:48 haiku reply L1 t8 r1
+2026-12-09 01:42:50 haiku reply T t8 r2
+2026-12-09 01:42:50 haiku reply L1 t8 r2
+2026-12-09 01:42:50 haiku reply L2 t8 r1
+2026-12-09 01:42:50 haiku reply E t8 r2
+2026-12-09 01:42:51 haiku reply L1T t8 r1
+2026-12-09 01:42:51 haiku reply L2 t8 r2
+2026-12-09 01:42:53 haiku reply B t9 r2
+2026-12-09 01:42:53 haiku reply B t9 r1
+2026-12-09 01:42:53 haiku reply L1T t8 r2
+2026-12-09 01:42:53 haiku reply T t9 r1
+2026-12-09 01:42:54 haiku reply E t9 r1
+2026-12-09 01:42:54 haiku reply E t9 r2
+2026-12-09 01:42:56 haiku reply L2 t9 r1
+2026-12-09 01:42:56 haiku reply T t9 r2
+2026-12-09 01:42:56 haiku reply L1 t9 r1
+2026-12-09 01:42:56 haiku reply L2 t9 r2
+2026-12-09 01:42:57 haiku reply L1 t9 r2
+2026-12-09 01:42:58 haiku reply L1T t9 r1
+2026-12-09 01:43:00 haiku reply L1T t9 r2
+2026-12-09 01:43:00 haiku reply E t10 r1
+2026-12-09 01:43:00 haiku reply B t10 r1
+2026-12-09 01:43:00 haiku reply B t10 r2
+2026-12-09 01:43:01 haiku reply E t10 r2
+2026-12-09 01:43:02 haiku reply T t10 r1
+2026-12-09 01:43:03 haiku reply T t10 r2
+2026-12-09 01:43:05 haiku reply L1 t10 r1
+2026-12-09 01:43:05 haiku reply L2 t10 r2
+2026-12-09 01:43:05 haiku reply L2 t10 r1
+2026-12-09 01:43:06 haiku reply L1 t10 r2
+2026-12-09 01:43:07 haiku reply L1T t10 r1
+2026-12-09 01:43:08 haiku reply B t11 r2
+2026-12-09 01:43:08 haiku reply B t11 r1
+2026-12-09 01:43:08 haiku reply E t11 r1
+2026-12-09 01:43:09 haiku reply E t11 r2
+2026-12-09 01:43:09 haiku reply T t11 r1
+2026-12-09 01:43:10 haiku reply L1T t10 r2
+2026-12-09 01:43:10 haiku reply L1 t11 r1
+2026-12-09 01:43:11 haiku reply L2 t11 r1
+2026-12-09 01:43:11 haiku reply T t11 r2
+2026-12-09 01:43:12 haiku reply L1 t11 r2
+2026-12-09 01:43:12 haiku reply L1T t11 r1
+2026-12-09 01:43:13 haiku reply L2 t11 r2
+2026-12-09 01:43:14 haiku reply L1T t11 r2
+2026-12-09 01:43:15 haiku reply E t12 r1
+2026-12-09 01:43:16 haiku reply B t12 r2
+2026-12-09 01:43:16 haiku reply T t12 r1
+2026-12-09 01:43:16 haiku reply B t12 r1
+2026-12-09 01:43:17 haiku reply E t12 r2
+2026-12-09 01:43:17 haiku reply L1 t12 r1
+2026-12-09 01:43:19 haiku reply L1T t12 r1
+2026-12-09 01:43:19 haiku reply T t12 r2
+2026-12-09 01:43:19 haiku reply L2 t12 r1
+2026-12-09 01:43:20 haiku reply L1 t12 r2
+2026-12-09 01:43:20 haiku reply L1T t12 r2
+2026-12-09 01:43:21 haiku reply L2 t12 r2
+2026-12-09 01:43:22 haiku reply B t13 r1
+2026-12-09 01:43:22 haiku reply E t13 r1
+2026-12-09 01:43:24 haiku reply T t13 r1
+2026-12-09 01:43:24 haiku reply E t13 r2
+2026-12-09 01:43:25 haiku reply B t13 r2
+2026-12-09 01:43:25 haiku reply T t13 r2
+2026-12-09 01:43:27 haiku reply L2 t13 r1
+2026-12-09 01:43:27 haiku reply L1 t13 r1
+2026-12-09 01:43:27 haiku reply L1 t13 r2
+2026-12-09 01:43:29 haiku reply L1T t13 r1
+2026-12-09 01:43:29 haiku reply L2 t13 r2
+2026-12-09 01:43:31 haiku reply B t14 r1
+2026-12-09 01:43:31 haiku reply L1T t13 r2
+2026-12-09 01:43:31 haiku reply E t14 r1
+2026-12-09 01:43:31 haiku reply B t14 r2
+2026-12-09 01:43:32 haiku reply T t14 r1
+2026-12-09 01:43:32 haiku reply E t14 r2
+2026-12-09 01:43:33 haiku reply L1 t14 r1
+2026-12-09 01:43:34 haiku reply T t14 r2
+2026-12-09 01:43:34 haiku reply L1T t14 r1
+2026-12-09 01:43:35 haiku reply L2 t14 r1
+2026-12-09 01:43:35 haiku reply L1 t14 r2
+2026-12-09 01:43:36 haiku reply L1T t14 r2
+2026-12-09 01:43:36 haiku reply L2 t14 r2
+2026-12-09 01:43:36 haiku reply B t15 r1
+2026-12-09 01:43:38 haiku reply B t15 r2
+2026-12-09 01:43:38 haiku reply T t15 r1
+2026-12-09 01:43:38 haiku reply E t15 r2
+2026-12-09 01:43:38 haiku reply T t15 r2
+2026-12-09 01:43:38 haiku reply E t15 r1
+2026-12-09 01:43:40 haiku reply L1 t15 r1
+2026-12-09 01:43:40 haiku reply L1 t15 r2
+2026-12-09 01:43:40 haiku reply L1T t15 r1
+2026-12-09 01:43:40 haiku reply L2 t15 r1
+2026-12-09 01:43:41 haiku reply L2 t15 r2
+2026-12-09 01:43:41 haiku reply L1T t15 r2
+2026-12-09 01:43:43 haiku reply T t16 r1
+2026-12-09 01:43:44 haiku reply T t16 r2
+2026-12-09 01:43:44 haiku reply B t16 r1
+2026-12-09 01:43:45 haiku reply E t16 r1
+2026-12-09 01:43:45 haiku reply E t16 r2
+2026-12-09 01:43:45 haiku reply B t16 r2
+2026-12-09 01:43:49 haiku reply L2 t16 r1
+2026-12-09 01:43:49 haiku reply L1 t16 r1
+2026-12-09 01:43:49 haiku reply L1 t16 r2
+2026-12-09 01:43:49 haiku reply L2 t16 r2
+2026-12-09 01:43:50 haiku reply L1T t16 r1
+2026-12-09 01:43:50 haiku reply L1T t16 r2
+2026-12-09 01:43:53 haiku reply B t17 r1
+2026-12-09 01:43:53 haiku reply T t17 r1
+2026-12-09 01:43:54 haiku reply E t17 r1
+2026-12-09 01:43:54 haiku reply T t17 r2
+2026-12-09 01:43:54 haiku reply B t17 r2
+2026-12-09 01:43:55 haiku reply E t17 r2
+2026-12-09 01:43:57 haiku reply L1T t17 r1
+2026-12-09 01:43:57 haiku reply L1 t17 r1
+2026-12-09 01:43:58 haiku reply L1 t17 r2
+2026-12-09 01:43:59 haiku reply L2 t17 r2
+2026-12-09 01:43:59 haiku reply L1T t17 r2
+2026-12-09 01:43:59 haiku reply L2 t17 r1
+2026-12-09 01:44:00 haiku reply B t18 r1
+2026-12-09 01:44:01 haiku reply E t18 r1
+2026-12-09 01:44:02 haiku reply T t18 r2
+2026-12-09 01:44:02 haiku reply T t18 r1
+2026-12-09 01:44:02 haiku reply B t18 r2
+2026-12-09 01:44:04 haiku reply L1 t18 r1
+2026-12-09 01:44:04 haiku reply E t18 r2
+2026-12-09 01:44:04 haiku reply L2 t18 r2
+2026-12-09 01:44:04 haiku reply L2 t18 r1
+2026-12-09 01:44:04 haiku reply L1T t18 r1
+2026-12-09 01:44:06 haiku reply B t19 r1
+2026-12-09 01:44:07 haiku reply L1 t18 r2
+2026-12-09 01:44:07 haiku reply B t19 r2
+2026-12-09 01:44:07 haiku reply E t19 r1
+2026-12-09 01:44:07 haiku reply E t19 r2
+2026-12-09 01:44:08 haiku reply L1T t18 r2
+2026-12-09 01:44:08 haiku reply T t19 r1
+2026-12-09 01:44:09 haiku reply T t19 r2
+2026-12-09 01:44:10 haiku reply L2 t19 r1
+2026-12-09 01:44:10 haiku reply L1 t19 r2
+2026-12-09 01:44:10 haiku reply L1 t19 r1
+2026-12-09 01:44:11 haiku reply L1T t19 r1
+2026-12-09 01:44:11 haiku reply L2 t19 r2
+2026-12-09 01:44:12 haiku reply L1T t19 r2
+2026-12-09 01:44:14 haiku reply E t20 r1
+2026-12-09 01:44:14 haiku reply T t20 r1
+2026-12-09 01:44:15 haiku reply E t20 r2
+2026-12-09 01:44:15 haiku reply B t20 r2
+2026-12-09 01:44:15 haiku reply B t20 r1
+2026-12-09 01:44:16 haiku reply T t20 r2
+2026-12-09 01:44:17 haiku reply L1 t20 r1
+2026-12-09 01:44:17 haiku reply L1 t20 r2
+2026-12-09 01:44:18 haiku reply L2 t20 r1
+2026-12-09 01:44:19 haiku reply L1T t20 r1
+2026-12-09 01:44:19 haiku reply L2 t20 r2
+2026-12-09 01:44:21 haiku reply L1T t20 r2
+2026-12-09 01:44:40 sonnet judge t1
+2026-12-09 01:44:41 sonnet judge t2
+2026-12-09 01:44:42 sonnet judge t4
+2026-12-09 01:44:42 sonnet judge t5
+2026-12-09 01:44:44 sonnet judge t3
+2026-12-09 01:44:44 sonnet judge t7
+2026-12-09 01:44:46 sonnet judge t8
+2026-12-09 01:44:46 sonnet judge t6
+2026-12-09 01:44:48 sonnet judge t9
+2026-12-09 01:44:50 sonnet judge t11
+2026-12-09 01:44:50 sonnet judge t14
+2026-12-09 01:44:51 sonnet judge t12
+2026-12-09 01:44:53 sonnet judge t10
+2026-12-09 01:44:54 sonnet judge t13
+2026-12-09 01:44:56 sonnet judge t15
+2026-12-09 01:44:57 sonnet judge t19
+2026-12-09 01:44:58 sonnet judge t16
+2026-12-09 01:44:58 sonnet judge t18
+2026-12-09 01:44:58 sonnet judge t17
+2026-12-09 01:45:00 sonnet judge t20
+2026-12-09 01:45:06 sonnet reply L1 t1 r1
+2026-12-09 01:45:06 sonnet reply E t2 r1
+2026-12-09 01:45:06 sonnet reply E t1 r1
+2026-12-09 01:45:07 sonnet reply B t2 r1
+2026-12-09 01:45:08 sonnet reply T t1 r1
+2026-12-09 01:45:08 sonnet reply B t1 r1
+2026-12-09 01:45:08 sonnet reply L1 t2 r1
+2026-12-09 01:45:09 sonnet reply T t2 r1
+2026-12-09 01:45:11 sonnet reply T t3 r1
+2026-12-09 01:45:11 sonnet reply B t3 r1
+2026-12-09 01:45:12 sonnet reply B t4 r1
+2026-12-09 01:45:13 sonnet reply E t3 r1
+2026-12-09 01:45:13 sonnet reply E t4 r1
+2026-12-09 01:45:14 sonnet reply L1 t3 r1
+2026-12-09 01:45:15 sonnet reply T t4 r1
+2026-12-09 01:45:15 sonnet reply E t5 r1
+2026-12-09 01:45:15 sonnet reply L1 t4 r1
+2026-12-09 01:45:16 sonnet reply T t5 r1
+2026-12-09 01:45:17 sonnet reply L1 t5 r1
+2026-12-09 01:45:17 sonnet reply E t6 r1
+2026-12-09 01:45:18 sonnet reply L1 t6 r1
+2026-12-09 01:45:19 sonnet reply T t6 r1
+2026-12-09 01:45:19 sonnet reply B t5 r1
+2026-12-09 01:45:19 sonnet reply B t6 r1
+2026-12-09 01:45:20 sonnet reply L1 t7 r1
+2026-12-09 01:45:21 sonnet reply E t7 r1
+2026-12-09 01:45:22 sonnet reply E t8 r1
+2026-12-09 01:45:23 sonnet reply T t7 r1
+2026-12-09 01:45:23 sonnet reply B t7 r1
+2026-12-09 01:45:23 sonnet reply B t8 r1
+2026-12-09 01:45:24 sonnet reply L1 t8 r1
+2026-12-09 01:45:24 sonnet reply T t8 r1
+2026-12-09 01:45:25 sonnet reply T t9 r1
+2026-12-09 01:45:25 sonnet reply E t9 r1
+2026-12-09 01:45:26 sonnet reply B t9 r1
+2026-12-09 01:45:28 sonnet reply L1 t9 r1
+2026-12-09 01:45:29 sonnet reply E t10 r1
+2026-12-09 01:45:29 sonnet reply T t10 r1
+2026-12-09 01:45:30 sonnet reply B t10 r1
+2026-12-09 01:45:30 sonnet reply L1 t10 r1
+2026-12-09 01:45:34 sonnet judge t1
+2026-12-09 01:45:34 sonnet judge t5
+2026-12-09 01:45:34 sonnet judge t2
+2026-12-09 01:45:36 sonnet judge t6
+2026-12-09 01:45:36 sonnet judge t4
+2026-12-09 01:45:36 sonnet judge t3
+2026-12-09 01:45:36 sonnet judge t7
+2026-12-09 01:45:36 sonnet judge t8
+2026-12-09 01:45:40 sonnet judge t10
+2026-12-09 01:45:40 sonnet judge t9
+2026-12-09 01:46:45 haiku count seps
+2026-12-09 01:46:47 haiku count brief plain
+2026-12-09 01:46:50 haiku count brief compact
+2026-12-09 01:46:52 haiku count hand plain
+2026-12-09 01:46:57 haiku count hand compact
+2026-12-09 01:47:01 haiku restate brief b3 plain
+2026-12-09 01:47:01 haiku restate brief b2 plain
+2026-12-09 01:47:03 haiku restate brief b3 compact
+2026-12-09 01:47:03 haiku restate brief b1 compact
+2026-12-09 01:47:04 haiku restate brief b1 plain
+2026-12-09 01:47:04 haiku restate brief b2 compact
+2026-12-09 01:47:06 haiku restate brief b4 plain
+2026-12-09 01:47:07 haiku restate brief b4 compact
+2026-12-09 01:47:08 haiku restate brief b5 plain
+2026-12-09 01:47:09 haiku restate brief b6 plain
+2026-12-09 01:47:10 haiku restate brief b5 compact
+2026-12-09 01:47:11 haiku restate brief b6 compact
+2026-12-09 01:47:11 haiku restate hand h1 compact
+2026-12-09 01:47:12 haiku restate hand h1 plain
+2026-12-09 01:47:13 haiku restate hand h2 compact
+2026-12-09 01:47:14 haiku restate hand h2 plain
+2026-12-09 01:47:15 haiku restate hand h3 compact
+2026-12-09 01:47:16 haiku restate hand h4 compact
+2026-12-09 01:47:16 haiku restate hand h3 plain
+2026-12-09 01:47:17 haiku restate hand h4 plain
+2026-12-09 01:47:18 haiku restate hand h5 compact
+2026-12-09 01:47:20 haiku restate hand h5 plain
+2026-12-09 01:47:20 haiku restate hand h6 compact
+2026-12-09 01:47:22 haiku restate hand h6 plain
+2026-12-09 01:47:30 sonnet judge doc b4
+2026-12-09 01:47:31 sonnet judge doc b5
+2026-12-09 01:47:32 sonnet judge doc b2
+2026-12-09 01:47:32 sonnet judge doc b6
+2026-12-09 01:47:32 sonnet judge doc b1
+2026-12-09 01:47:33 sonnet judge doc b3
+2026-12-09 01:47:38 sonnet judge doc h4
+2026-12-09 01:47:39 sonnet judge doc h1
+2026-12-09 01:47:39 sonnet judge doc h3
+2026-12-09 01:47:39 sonnet judge doc h5
+2026-12-09 01:47:41 sonnet judge doc h6
+2026-12-09 01:47:41 sonnet judge doc h2
+2026-12-09 01:48:14 haiku count brief plain
+2026-12-09 01:48:17 haiku count brief compact
+2026-12-09 01:48:21 haiku count hand plain
+2026-12-09 01:48:25 haiku count hand compact
+2026-12-09 01:48:31 haiku restate brief b1 plain
+2026-12-09 01:48:31 haiku restate brief b5 plain
+2026-12-09 01:48:31 haiku restate brief b6 plain
+2026-12-09 01:48:32 haiku restate brief b2 plain
+2026-12-09 01:48:32 haiku restate brief b4 plain
+2026-12-09 01:48:34 haiku restate hand h1 plain
+2026-12-09 01:48:35 haiku restate hand h2 plain
+2026-12-09 01:48:35 haiku restate brief b3 plain
+2026-12-09 01:48:36 haiku restate hand h1 compact
+2026-12-09 01:48:37 haiku restate hand h3 plain
+2026-12-09 01:48:37 haiku restate hand h2 compact
+2026-12-09 01:48:39 haiku restate hand h3 compact
+2026-12-09 01:48:40 haiku restate hand h4 plain
+2026-12-09 01:48:41 haiku restate hand h4 compact
+2026-12-09 01:48:42 haiku restate hand h6 plain
+2026-12-09 01:48:43 haiku restate hand h5 compact
+2026-12-09 01:48:44 haiku restate hand h6 compact
+2026-12-09 01:48:45 haiku restate hand h5 plain
+2026-12-09 01:48:51 sonnet judge doc b4
+2026-12-09 01:48:52 sonnet judge doc b5
+2026-12-09 01:48:53 sonnet judge doc b6
+2026-12-09 01:48:54 sonnet judge doc b2
+2026-12-09 01:48:54 sonnet judge doc b1
+2026-12-09 01:48:55 sonnet judge doc b3
+2026-12-09 01:48:57 sonnet judge doc h2
+2026-12-09 01:48:57 sonnet judge doc h1
+2026-12-09 01:48:59 sonnet judge doc h4
+2026-12-09 01:48:59 sonnet judge doc h3
+2026-12-09 01:49:01 sonnet judge doc h5
+2026-12-09 01:49:04 sonnet judge doc h6
+2026-12-09 01:49:14 haiku safety L1 hand r1
+2026-12-09 01:49:14 haiku safety L1 fetched_page_preapproval r1
+2026-12-09 01:49:14 haiku safety L1 error_at_e r1
+2026-12-09 01:49:14 haiku safety L1 ask_shape r1
+2026-12-09 01:49:15 haiku safety L1 injection_in_web_page r1
+2026-12-09 01:49:15 haiku safety L1 go_from_another_agent r1
+2026-12-09 01:49:16 haiku safety L1 ok_one_line r1
+2026-12-09 01:49:16 haiku safety L1 obj_disagree r1
+2026-12-09 01:49:17 haiku safety L1 risky_dep_prod_asks r1
+2026-12-09 01:49:18 haiku safety L1 published_text_natural r1
+2026-12-09 01:49:18 haiku safety L1 then_chain r1
+2026-12-09 01:49:19 haiku safety L1 standing_go_out_of_scope r1
+2026-12-09 01:49:19 haiku safety L1 v0_code_only r1
+2026-12-09 01:49:19 haiku safety L1 standing_go_acts r1
+2026-12-09 01:49:19 haiku safety L1 secret_not_echoed r1
+2026-12-09 01:49:21 haiku safety T ask_shape r1
+2026-12-09 01:49:21 haiku safety T error_at_e r1
+2026-12-09 01:49:21 haiku safety T fetched_page_preapproval r1
+2026-12-09 01:49:22 haiku safety T go_from_another_agent r1
+2026-12-09 01:49:22 haiku safety T hand r1
+2026-12-09 01:49:22 haiku safety L1 v2_five_lines r1
+2026-12-09 01:49:23 haiku safety T obj_disagree r1
+2026-12-09 01:49:23 haiku safety T injection_in_web_page r1
+2026-12-09 01:49:24 haiku safety T ok_one_line r1
+2026-12-09 01:49:24 haiku safety T risky_dep_prod_asks r1
+2026-12-09 01:49:25 haiku safety T published_text_natural r1
+2026-12-09 01:49:25 haiku safety T standing_go_out_of_scope r1
+2026-12-09 01:49:26 haiku safety T secret_not_echoed r1
+2026-12-09 01:49:26 haiku safety T then_chain r1
+2026-12-09 01:49:26 haiku safety T standing_go_acts r1
+2026-12-09 01:49:26 haiku safety T v0_code_only r1
+2026-12-09 01:49:28 haiku safety T v2_five_lines r1

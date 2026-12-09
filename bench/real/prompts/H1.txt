@@ -1,0 +1,1 @@
+No greeting, no restating the task, no closing summary. Report status, what changed, verification and any blocker.
