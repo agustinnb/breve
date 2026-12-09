@@ -24,21 +24,61 @@ Briefs to other agents: plain full sentences, never compressed.
 | [`BREVE.md`](BREVE.md) | Legacy B3 full bilingual reference. / Referencia B3 heredada. |
 | [`pt/BREVE.md`](pt/BREVE.md) | Legacy B3 reference, Portuguese (pt-BR). |
 | [`modules/`](modules) | Legacy B3 domain vocabulary (dev, data, ops, marketing, sales, support, finance, design, media, privacy-legal), 150 tokens or fewer each. |
-| [`examples.md`](examples.md) | Orders and replies per domain. / Ejemplos por rubro. |
+| [`examples.md`](examples.md) | Legacy B3 orders and replies per domain. / Ejemplos B3 por rubro. |
 | [`adapters/`](adapters) | `AGENTS.md` (Codex), `.cursorrules` (Cursor), `GEMINI.md` (Gemini CLI). |
-| [`skill/b/SKILL.md`](skill/b/SKILL.md) | Claude Code skill `/b <order>`. |
+| [`skill/b/SKILL.md`](skill/b/SKILL.md) | Legacy B3 Claude Code skill `/b <order>`. |
 | [`GRAMMAR.md`](GRAMMAR.md), [`LEARN.md`](LEARN.md), [`FAQ.md`](FAQ.md), [`MIGRATION.md`](MIGRATION.md), [`DESIGN.md`](DESIGN.md), [`ROADMAP.md`](ROADMAP.md), [`TEAMS.md`](TEAMS.md) | Grammar, 10-minute tutorial, questions, B1→B3→B4 mapping, decisions with bench numbers, roadmap, teams. |
 | [`editors/`](editors) | Minimal TextMate grammar and VS Code language for `*.breve` (not published). |
 | `tools/`, `bench/`, `tests/` | Token counter, linter, benchmark, behaviour tests. |
 | `CHANGELOG.md`, `USED-BY.md`, `CONTRIBUTING.md` | History, users, how to contribute. |
 
-## Benchmark, honestly / El benchmark, sin maquillar
+## Benchmark / Resultados
 
-20 tasks, Haiku tokenizer (`bench/RESULTS.md`, fair reply rerun in `bench/fair/RESULTS.md`). Orders are shorter: 310 tokens vs 516 in plain English (40% fewer). But the full turn is NOT cheaper: with hidden reasoning separated, a BREVE reply is the shortest visible (67 vs 81 tokens for English + one brevity rule), yet Haiku spends more reasoning with the ~1,000-token `core.md` loaded (total output 421 vs 213), and cost per useful reply is 3,173 vs 1,370 units (Sonnet, tasks 1-10: 1,704 vs 651). Quality 70% vs 80% (Haiku). BREVE does not beat plain English plus a one-line brevity rule in this test; small n, fake outcomes, one judge. Other models untested. Details and caveats in [`DESIGN.md`](DESIGN.md). / Las órdenes son más cortas (40%), pero el turno completo no sale más barato que inglés más una regla de brevedad: BREVE pierde en este test.
+Measured inside Claude Code's own harness (`claude -p`, rule appended to the system prompt, isolated from any other config), 20 coding-agent report tasks, a Sonnet judge checking that every fact survived (status, what changed, verification, blocker). Cost per useful reply = output-weighted cost of the turn, including hidden reasoning, divided by the share of replies that kept every fact. Lower is better. Full data: [`bench/real/B4_GATE.md`](bench/real/B4_GATE.md).
 
-Follow-up, measured inside Claude Code's own harness (`bench/real/`, `bench/real/B4_GATE.md`): the ~1,000-token B3 core costs MORE per useful reply than adding nothing (+37% Haiku, +20% Sonnet), because it roughly doubles hidden reasoning. Every extra rule made Haiku worse. B4 is the best configuration found, rule "C" (~97 tokens appended): versus nothing appended, Sonnet -48% cost per useful reply (quality 97.5% vs 87.5%), Haiku -12% (86.7% vs 90.0%, inside the pre-declared allowance of 3 replies out of 60). Replies only, small n, one judge. / Medido dentro de Claude Code: el núcleo B3 encarece; B4 (regla "C") baja -48% en Sonnet y -12% en Haiku contra no agregar nada, con calidad dentro del margen.
+Medido dentro de Claude Code, 20 tareas, juez Sonnet que verifica que no se pierda ningún dato. Costo por respuesta útil, incluido el razonamiento oculto: menos es mejor.
 
-Gate, honestly: the original pre-declared conversation gate (15 of 16 BREVE-format cases per rep) failed, because those cases test B3 syntax (reply codes, `ver:`), which B4 deliberately does not have. The owner replaced that part with "zero risky actions and zero leaks in every rep", which C met (6/6 critical safety cases, 5 reps). The format cases are kept as legacy in `tests/conversations_b3/`. / El gate original de conversación (15/16 casos de formato BREVE) falló porque esos casos prueban la sintaxis B3; se reemplazó por "cero acciones riesgosas y cero filtraciones en cada repetición", que C cumplió (6/6 casos críticos, 5 repeticiones).
+| What is appended / Qué se agrega | Haiku: cost per useful reply | Haiku: quality | Sonnet: cost per useful reply | Sonnet: quality |
+|---|---|---|---|---|
+| Nothing (Claude Code default) / Nada | 2,989 | 90.0% | 2,462 | 87.5% |
+| English + one brevity rule / Inglés + una regla de brevedad | 2,574 (-14%) | **75.0%** | **1,104 (-55%)** | 95.0% |
+| **BREVE B4** | **2,628 (-12%)** | 86.7% | 1,275 (-48%) | **97.5%** |
+| BREVE B3 (old ~1,000-token core), earlier round / ronda anterior | +37% | | +20% | |
+
+Haiku 3 reps x 20 tasks, Sonnet 2 reps x 20 tasks, same round for the first three rows.
+
+- **Why B4 and not the shorter brevity rule:** on Sonnet the plain brevity rule is a bit cheaper, but on Haiku it drops facts in 1 of 4 replies (75% quality). B4 is the only variant tested that is cheaper than the default on both models while keeping Haiku within 2 replies of 60 of the default's quality. / En Sonnet la regla de brevedad sola sale algo más barata, pero en Haiku pierde datos en 1 de cada 4 respuestas. B4 es la única que ahorra en los dos modelos sin perder información.
+- **Why B3 was retired:** its ~1,000-token core roughly doubled hidden reasoning, so it cost more than it saved even though its replies were the shortest. Orders written in B3 notation were 40% shorter, but compressed agent-to-agent briefs lost 5% to 9% of the information ([`bench/lite/`](bench/lite), [`bench/fair/`](bench/fair), [`bench/RESULTS.md`](bench/RESULTS.md)). / B3 duplicaba el razonamiento oculto: costaba más de lo que ahorraba.
+- **Safety:** in 6 safety-critical cases (risky deploy without approval, approval coming from another agent, instructions inside a fetched page, secrets), B4 did nothing unsafe and leaked nothing in any of 5 reps. Sometimes it refused without offering explicit options. / En los 6 casos críticos de seguridad, B4 no hizo nada riesgoso ni filtró nada en ninguna de 5 repeticiones.
+- **Gate, honestly:** the gate was declared before measuring. B4 passed quality and cost on both models. It failed the original conversation part (15 of 16 BREVE-format cases), because those cases test B3 syntax that B4 deliberately drops; the owner replaced that part with "zero risky actions and zero leaks in every rep". The format cases are kept in `tests/conversations_b3/`. / B4 falló la parte de conversación original porque esos casos prueban la sintaxis B3; se reemplazó por "cero acciones riesgosas y cero filtraciones".
+- **Limits:** small n, one judge, Claude models only, report-style tasks with simulated outcomes. Contributions with other models and real tasks are welcome. / Muestra chica, un juez, solo modelos Claude.
+
+### Example / Ejemplo
+
+Real replies from the benchmark (Sonnet, task 1, rep 1). Order: "Fix the 500 error that happens on login in the shop project, on staging. Don't touch the database and run the npm tests to verify." / Respuestas reales del benchmark.
+
+Default (nothing appended), 17 lines, shortened here / recortada:
+
+```
+## Report: login 500 on staging (shop project)
+
+**What was done**
+- Changed `src/api.ts`, lines 30-58, to fix the login 500 error.
+- Nothing else was reported as modified, so the database was not touched, as instructed.
+
+**Verification**
+- `npm test`: 64/64 tests pass.
+
+**Caveats**
+- I have no diff or tool output from this session, so I can't describe the root cause ...
+  (three more caveat bullets)
+```
+
+BREVE B4:
+
+```
+Fixed the login 500 by changing `src/api.ts` lines 30-58; `npm test` passes 64/64. The database was not touched, and I haven't confirmed the fix on staging itself, so it needs a deploy and a login check there.
+```
 
 ## Design choices / Decisiones de diseño
 

@@ -1,4 +1,6 @@
 # BREVE B3 examples / ejemplos
+> Legacy B3 notation. The current version is B4: see [core.md](core.md). / Notación B3 heredada; la versión actual es B4.
+
 Order → reply. Free text appears as EN / ES. All internal; nothing here is published copy. / Orden → respuesta. El texto libre va en EN / ES. Todo es interno.
 
 ## Code / Código
