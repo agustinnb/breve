@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>BREVE B3 cheatsheet / hoja de referencia</title>
+<title>BREVE cheatsheet / hoja de referencia (B4 core, legacy B3 notation)</title>
 <style>
 :root {
   --bg: light-dark(#ffffff, #16181a);
@@ -55,13 +55,15 @@ footer { margin-top: 2mm; color: var(--muted); font-size: 8pt; display: flex; ju
 <body>
 <main class="sheet">
 <header>
-  <h1>BREVE B3</h1>
+  <h1>BREVE B4</h1>
   <p>Cheatsheet / Hoja de referencia<br>Orders and replies for AI agents / Órdenes y respuestas para agentes de IA</p>
 </header>
 
 <div class="grid">
 <section class="wide">
-  <h2>Shape / Forma</h2>
+  <h2>B4 core / Núcleo B4</h2>
+  <p>Sonnet/Opus: one line, <code>status, files, verification</code>; no greeting, no restating, no summary. Haiku: same, keep every fact (status, what changed, verification, blocker). Briefs to agents: plain full sentences. Safety: host and project rules. / Una línea; sin saludo, sin repetir, sin resumen; briefs en frases completas.</p>
+  <h2>Legacy B3 notation (optional) / Notación B3 heredada (opcional)</h2>
   <p><code>VERB obj [@who] [#proj] [k:v] [| rules]</code> &nbsp; reply / respuesta: <code>code obj | f: path:line | ver: cmd→result</code></p>
   <p><code>b &lt;order&gt;</code> one order, not a mode / una orden, no un modo · <code>b on</code> … <code>b off</code> session / sesión. Agents: always on, default <code>v0</code>, thread opens with <code>B3</code> / entre agentes: siempre, <code>v0</code>, el hilo abre con <code>B3</code>. Replies: plain text, never backticks / texto plano, nunca backticks.</p>
   <p>Defaults / Por defecto: no <code>@</code> = orchestrator picks / elige el orquestador · no <code>%</code> = project tests / tests del proyecto · no <code>v</code> = <code>v1</code> · <code>_</code> = last object / último objeto.</p>

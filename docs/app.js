@@ -1,5 +1,5 @@
 'use strict';
-// Dictionary: mirrors core.md / BREVE.md (B3). Each entry is [EN, ES].
+// Dictionary: mirrors BREVE.md (legacy B3 notation; the B4 core is core.md). Each entry is [EN, ES].
 const VERBS = {
   fix: ['Fix', 'Arreglar', ['arreglar']], add: ['Add', 'Agregar', ['agregar']], change: ['Change', 'Cambiar', ['cambiar']],
   del: ['Delete (needs owner go)', 'Borrar (pide go del dueño)', ['borrar']], move: ['Move or rename', 'Mover o renombrar', ['mover', 'renombrar']],

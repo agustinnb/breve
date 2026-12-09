@@ -1,4 +1,5 @@
 # Modules / Módulos
+> Legacy B3 notation, optional and not recommended for cost. The current core is B4: [`core.md`](../core.md). / Notación B3 heredada, opcional; el núcleo actual es B4.
 Short vocabulary packs, loaded only when a project does that kind of work; each is 150 tokens or fewer. / Paquetes cortos de vocabulario, se cargan solo si el proyecto hace ese tipo de trabajo; cada uno tiene 150 tokens o menos.
 
 Load / Cargar: in the project's `CLAUDE.md` (or `AGENTS.md`, `GEMINI.md`) add one import line per module. / en el `CLAUDE.md` del proyecto, una línea de import por módulo:

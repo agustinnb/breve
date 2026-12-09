@@ -124,7 +124,7 @@ class RepoTests(unittest.TestCase):
     def test_core_too_long(self):
         d = self.make_repo()
         with open(os.path.join(d, "core.md"), "a") as f: f.write("x" * 1000)
-        self.assertTrue(any("3000" in e for e in lint.lint_repo(d)[0]))
+        self.assertTrue(any("1000" in e for e in lint.lint_repo(d)[0]))
 
     def test_version_mismatch(self):
         d = self.make_repo()
@@ -135,7 +135,7 @@ class RepoTests(unittest.TestCase):
     def test_adapter_drift(self):
         d = self.make_repo()
         p = os.path.join(d, "adapters/AGENTS.md")
-        pathlib.Path(p).write_text(pathlib.Path(p).read_text().replace("in order", "in sequence"))
+        pathlib.Path(p).write_text(pathlib.Path(p).read_text().replace("in one line", "in a line"))
         self.assertTrue(any("AGENTS.md" in e for e in lint.lint_repo(d)[0]))
 
     def test_broken_link(self):

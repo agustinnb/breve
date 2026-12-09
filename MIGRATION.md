@@ -1,4 +1,15 @@
-# Migration B1 → B2 → B3 / Migración
+# Migration B3 → B4 / Migración
+
+B4 replaces the whole B3 core with [`core.md`](core.md) (about 100 tokens: a one-line reply rule per model, plus plain-sentence briefs between agents). There are no codes, verbs or fields to translate.
+
+Steps / Pasos:
+1. Replace the contents of the file you import (`~/.claude/breve.md` in Claude Code) with the new `core.md`. Install is unchanged: `./install.sh`, or the two lines in the README. Remove any `@~/.claude/breve/modules/*.md` imports; the modules are B3 vocabulary.
+2. Outside Claude Code, keep only the line for the model you use.
+3. B3 messages (`done`, `ASK`, `ver:`) stay readable, but B4 does not require them. Safety (approvals for risky actions, injected instructions) is left to the host and your project rules.
+
+Why / Por qué: the B3 core cost more per useful reply than appending nothing; B4 cost 48% less on Sonnet and 12% less on Haiku. See `bench/real/B4_GATE.md` and the CHANGELOG.
+
+# Legacy: Migration B1 → B2 → B3
 
 | Item | B1 | B2 | B3 |
 |---|---|---|---|

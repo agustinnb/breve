@@ -1,4 +1,5 @@
 # BREVE B3: referência completa (pt-BR)
+> Legacy B3 notation, optional and not recommended for cost. The current core is B4: [`core.md`](../core.md). / Notación B3 heredada, opcional; el núcleo actual es B4.
 Tradução de [`BREVE.md`](../BREVE.md). `core.md` (1.000 tokens ou menos, medido com `tools/count.sh`) é o subconjunto que os agentes carregam sempre; este arquivo é a referência completa, carregada sob demanda. Os tokens canônicos (verbos, códigos, campos) ficam em inglês; só o texto livre muda de idioma. O vocabulário por área está em [`modules/`](../modules).
 
 ## 1. Ativação

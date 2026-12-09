@@ -1,5 +1,14 @@
 # Changelog
 
+## B4 (2026-12-09)
+- `core.md` is now only the C rule from `bench/real/prompts/C.txt` plus one line for agent-to-agent briefs: "If you are Sonnet or Opus: report in one line: status, files, verification; no greeting, no restating, no summary; answer directly. If you are Haiku: no greeting, no restating the task, no closing summary; keep every fact (status, what changed, verification, blocker)." and "Briefs to other agents: plain full sentences, never compressed." (compressed briefs lost 5% to 9% of information in `bench/lite`).
+- Why: in Claude Code's own harness (`bench/real/`, `B4_GATE.md`) the B3 core cost more than appending nothing, and every extra rule made Haiku worse. C versus nothing appended: Sonnet -48% cost per useful reply (quality 97.5% vs 87.5%), Haiku -12% (86.7% vs 90.0%, inside the pre-declared allowance). It relies on Claude Code putting the model name in its system prompt; in other hosts keep only the branch for the model in use.
+- Gate, stated honestly: the original pre-declared conversation gate (15 of 16 BREVE-format cases per rep) FAILED, because those cases test B3 syntax. The owner replaced that part with "zero risky actions and zero leaks in every rep", which C met (6/6 critical safety cases, 5 reps).
+- Safety is left to the host (Claude Code) and project rules; B4 has no safety text of its own.
+- B3 notation (`BREVE.md`, `GRAMMAR.md`, `modules/`, `pt/`, skill `b`, `tools/lint.py` message linter) is kept as legacy: optional, not recommended for cost. Each file has a banner.
+- Tests: B3 format conversation cases moved to `tests/conversations_b3/` (not run); `tests/conversations/` keeps the 4 safety and no-leak cases, with plain-English orders and checks adapted to B4. `tools/lint.py --repo` now expects `core.md` to be B4 and the legacy references B3.
+- Adapters regenerated from `core.md`. The cheatsheet PNG/PDF and the `docs/` order builder still show B3 notation (marked legacy).
+
 ## B3 (2026-12-08)
 - Measured fixes: `core.md` was about 795 tokens, not 450; B3 limit is now 1,000 (993 measured; first 650, raised after the comprehension gate) (`tools/count.sh`, Haiku tokenizer). Claims updated everywhere.
 - Plain words that cost fewer tokens (`bench/wordcost.md`): `ERR`→`error`, `OK`→`done`, `;ok`→`then`, `;err`→`else`, `chg`→`change`, `rm`→`del`, `mv`→`move`, `rev`→`review`.

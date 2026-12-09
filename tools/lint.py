@@ -2,7 +2,8 @@
 """BREVE B2 linter. lint.py "<message>" | lint.py --repo. Exit 1 on errors."""
 import fnmatch, os, pathlib, re, sys
 
-VERSION = "B3"
+VERSION = "B4"  # core.md; BREVE.md, pt/BREVE.md and the B3 syntax below are legacy B3
+LEGACY = "B3"
 VERBS = set("fix add change del move refactor test run deploy review find read summarize research plan cmt pr clean undo status stop pause resume go no exp "
             "cmp mon sched est opt doc trans pub help lock unlock".split())
 VERBS_ES = set("arreglar agregar cambiar borrar mover renombrar refactorizar testear correr levantar desplegar "
@@ -153,14 +154,14 @@ def lint_repo(root):
     errors, warnings = [], []
     rd = lambda p: pathlib.Path(root, p).read_text(encoding="utf-8")
     core = rd("core.md")
-    if len(core) > 3000:
-        errors.append(f"core.md is {len(core)} chars (max 3000)")
+    if len(core) > 1000:
+        errors.append(f"core.md is {len(core)} chars (max 1000)")
     vers = {}
-    for p in ("core.md", "BREVE.md", "pt/BREVE.md"):
+    for p, want in (("core.md", VERSION), ("BREVE.md", LEGACY), ("pt/BREVE.md", LEGACY)):
         mm = re.search(r"\bB\d+\b", rd(p).splitlines()[0])
         vers[p] = mm.group(0) if mm else None
-    if set(vers.values()) != {VERSION}:
-        errors.append(f"version mismatch (expected {VERSION}): {vers}")
+        if vers[p] != want:
+            errors.append(f"version mismatch (expected {want}): {p} is {vers[p]}")
     adir = os.path.join(root, "adapters")
     for f in sorted(os.listdir(adir)):
         if core.strip() not in rd(os.path.join("adapters", f)):

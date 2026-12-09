@@ -1,4 +1,5 @@
 # BREVE B3: full reference / referencia completa
+> Legacy B3 notation, optional and not recommended for cost. The current core is B4: [`core.md`](core.md). / Notación B3 heredada, opcional; el núcleo actual es B4.
 `core.md` (1,000 tokens or fewer, measured with `tools/count.sh`) is the subset agents always load; this file is the full bilingual reference, load it on demand. Domain vocabulary lives in [`modules/`](modules). / `core.md` (650 tokens o menos, medido con `tools/count.sh`) es el subconjunto que los agentes cargan siempre; este archivo es la referencia completa, se carga a pedido. El vocabulario por rubro está en [`modules/`](modules).
 
 ## 1. Activation / Activación

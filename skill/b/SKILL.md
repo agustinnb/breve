@@ -1,10 +1,10 @@
 ---
 name: b
-description: Run the order written in BREVE, the compact owner-agent protocol (e.g. `/b fix login 500 #shop | %npm test`). Loads the BREVE.md reference on demand, replies in BREVE shape (done/error/ASK...).
+description: Legacy B3 skill. Run the order written in BREVE B3 notation, the compact owner-agent protocol (e.g. `/b fix login 500 #shop | %npm test`). Loads the BREVE.md reference on demand, replies in BREVE shape (done/error/ASK...).
 argument-hint: "<order> e.g. fix login 500 #shop | %npm test"
 user-invocable: true
 ---
-Run this order and reply in BREVE: `CODE obj | k:v`, plain text, no backticks, no greeting, no restating.
+Legacy B3 notation (the current core is B4, `core.md`, no skill needed). Run this order and reply in BREVE: `CODE obj | k:v`, plain text, no backticks, no greeting, no restating.
 
 Order: $ARGUMENTS
 

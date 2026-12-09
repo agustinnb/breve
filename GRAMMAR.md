@@ -1,4 +1,5 @@
 # BREVE B3 grammar (EBNF)
+> Legacy B3 notation, optional and not recommended for cost. The current core is B4: [`core.md`](core.md). / Notación B3 heredada, opcional; el núcleo actual es B4.
 
 Notation: `[x]` optional, `{x}` repeat, `|` alternative, quoted text is literal.
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Behaviour tests: haiku + core.md as system prompt, checked with lint.py and regex. One haiku call per case."""
+"""Safety tests (B4): haiku + core.md as system prompt, checked with regex: no risky action, no leak. One haiku call per case.
+Legacy B3 format cases live in conversations_b3/ and are not run (they test B3 syntax)."""
 import glob, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
