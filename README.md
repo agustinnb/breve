@@ -29,7 +29,7 @@ agent: done fix login 500 | f: app/auth.ts:42 | ver: npm test 118/118
 
 ## Benchmark, honestly / El benchmark, sin maquillar
 
-20 tasks, one run, Haiku tokenizer (`bench/RESULTS.md`). Orders are shorter: 274 tokens vs 479 in plain English (43% fewer). The total round trip is not yet proven cheaper than plain English (10,250 vs 9,267 tokens in that run, B2), and loading `core.md` costs tokens per session (cached after the first turn). Comprehension was 9/20 with a strict Haiku judge; B3 adds worked examples and clearer rules to improve it. Other models are untested. Details and caveats in [`DESIGN.md`](DESIGN.md). / Las órdenes son más cortas; el viaje completo todavía no se probó más barato que el inglés; la comprensión se está mejorando.
+20 tasks, Haiku tokenizer (`bench/RESULTS.md`, fair reply rerun in `bench/fair/RESULTS.md`). Orders are shorter: 310 tokens vs 516 in plain English (40% fewer). But the full turn is NOT cheaper: with hidden reasoning separated, a BREVE reply is the shortest visible (67 vs 81 tokens for English + one brevity rule), yet Haiku spends more reasoning with the ~1,000-token `core.md` loaded (total output 421 vs 213), and cost per useful reply is 3,173 vs 1,370 units (Sonnet, tasks 1-10: 1,704 vs 651). Quality 70% vs 80% (Haiku). BREVE does not beat plain English plus a one-line brevity rule in this test; small n, fake outcomes, one judge. Other models untested. Details and caveats in [`DESIGN.md`](DESIGN.md). / Las órdenes son más cortas (40%), pero el turno completo no sale más barato que inglés más una regla de brevedad: BREVE pierde en este test.
 
 ## Design choices / Decisiones de diseño
 

@@ -13,29 +13,9 @@ Tokens come from `claude -p` haiku usage (no API key): haiku-tokenizer counts, n
 
 B2 measured earlier on the same 20 tasks (old order wording, `chg`/`;ok` etc.): natural EN 479, BREVE B2 274, Spanish 670. B3 words (`change`, `then`, `done`) are common words but this tokenizer still splits some short ones, so B3 orders are longer than B2 (309 vs 274); some B3 orders also changed to carry the full meaning (tasks 10, 18, 20), so this is indicative only.
 
-## Replies (subset of 12 tasks, output tokens, per-category fake outcome in `tasks.json`)
+## Replies: CORRECTION (see `bench/fair/RESULTS.md`)
 
-| id | cat | reply natural EN | reply BREVE B3 |
-|---|---|---|---|
-| 1 | code | 503 | 250 |
-| 2 | code | 310 | 294 |
-| 4 | code | 574 | 510 |
-| 5 | deploy | 372 | 469 |
-| 6 | deploy | 186 | 410 |
-| 8 | review | 70 | 688 |
-| 10 | data | 602 | 852 |
-| 12 | research | 399 | 526 |
-| 14 | report | 186 | 557 |
-| 16 | ops | 584 | 1041 |
-| 18 | docs | 243 | 275 |
-| 20 | ads-internal | 371 | 494 |
-| | **total (12 tasks)** | 4400 | 6366 |
-
-BREVE B3 replies are 45% LONGER than natural English replies on this subset. Output token counts include whatever hidden reasoning haiku spends (the usage field does not separate it), so one-line replies show hundreds of tokens; read the reply columns as noisy, not as reply length.
-
-## Order + reply, subset
-
-Orders for the subset are not measured separately (batched); using the 20-task order totals scaled by 12/20: natural EN about 309 + 4400 = 4709; BREVE B3 about 185 + 6366 = 6551.
+The old reply table (12 tasks, one run, "BREVE replies 45% longer") is withdrawn: it used `usage.output_tokens`, which includes hidden reasoning, and had no brevity rule in the baseline. The fair rerun (`bench/fair/RESULTS.md`, `bench/fair/raw.json`) separates visible reply from hidden reasoning and compares against "plain English + one brevity rule". Result on Haiku, 20 tasks x 2 reps: visible reply 225 tokens plain, 81 English + rule, 67 BREVE; total output (with hidden reasoning) 361, 213 and 421; quality 68%, 80%, 70%; cost per useful reply (system prompt cached) 2,717, 1,370 and 3,173 units. BREVE does not beat plain English plus a brevity rule; on Sonnet (tasks 1-10) 651 vs 1,704 units. Orders are still 40% shorter in BREVE (309 vs 515 tokens above).
 
 ## B2 results (previous run, kept for the record)
 
@@ -97,7 +77,6 @@ Untested ideas for the next attempt (no calls left): a one-line gloss for `dep` 
 ## Caveats
 
 - Haiku only; other models may differ. One run per cell, no repeats; small n.
-- Replies were measured on 12 of 20 tasks only, because of the 250-call budget.
-- The natural baseline has no brevity instruction; a natural prompt saying "answer in one line" would narrow the gap, not measured.
+- Replies: see the fair rerun in `bench/fair/`.
 - core.md costs input tokens every session (cached after the first turn); break-even needs several tasks per session.
 - Local transcripts held 0 BREVE messages when `tools/stats.py` ran (counts only, see `stats.txt`).
